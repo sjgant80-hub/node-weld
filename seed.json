@@ -1,0 +1,767 @@
+{
+ "genome": "1",
+ "name": "node-weld",
+ "kind": "repo",
+ "purpose": "Two sovereign nodes join by receipt: B accepts A's work only by re-running it, and rejects a forged one. Built from the house standard: its claims are registered before the run, its page re-derives every number, and a failed claim stays on the page.",
+ "lane": {
+  "id": "node-weld-claims",
+  "accepts": "a recorded run of the weld: the honest battery, the forged battery, the bit flips, the receipts B cannot re-run, the two-process leg",
+  "refuses": "anything that is not a run"
+ },
+ "interface": {
+  "in": "a node-weld-run/1 record, as in data/run.json",
+  "out": "verified when every claim passes on the run; unverified when any fails; refused when what is given is not a run"
+ },
+ "judge": {
+  "what": "a run is verified only when every pre-registered claim passes on it",
+  "run": "node genome/judge.mjs",
+  "cases": {
+   "good": {
+    "v": "node-weld-run/1",
+    "seed": "s",
+    "honest": {
+     "n": 200,
+     "accepted": 200,
+     "rederived": 200,
+     "aSteps": 1000,
+     "bSteps": 400,
+     "digest": "d",
+     "first": []
+    },
+    "forged": {
+     "classes": [
+      {
+       "id": "edit-resealed",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "edit-stale-address",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "unasked-task",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "swap-relabelled",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "stale-nonce-rewritten",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "replay-twice",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-address",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-kernel",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-model",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-inputs",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-chain",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "assertion-only",
+       "expect": "schema",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "carries-verdict",
+       "expect": "schema",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "carries-rows",
+       "expect": "schema",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "empty-body",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "truncated-frame",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      }
+     ],
+     "total": 320,
+     "accepted": 0
+    },
+    "flips": {
+     "receipts": 2,
+     "tried": 100,
+     "rejected": 100,
+     "benign": 0
+    },
+    "cannot": {
+     "classes": [
+      {
+       "id": "kernel-withdrawn",
+       "expect": "x",
+       "n": 10,
+       "rejected": 10,
+       "atStage": 10,
+       "accepted": 0
+      },
+      {
+       "id": "kernel-skewed",
+       "expect": "x",
+       "n": 10,
+       "rejected": 10,
+       "atStage": 10,
+       "accepted": 0
+      },
+      {
+       "id": "over-cap",
+       "expect": "x",
+       "n": 10,
+       "rejected": 10,
+       "atStage": 10,
+       "accepted": 0
+      },
+      {
+       "id": "unasked",
+       "expect": "x",
+       "n": 10,
+       "rejected": 10,
+       "atStage": 10,
+       "accepted": 0
+      }
+     ],
+     "total": 40,
+     "accepted": 0
+    },
+    "liar": {
+     "n": 20,
+     "accepted": 0,
+     "atStage": 20
+    },
+    "oracle": {
+     "cases": 660,
+     "agree": 660
+    },
+    "memory": {
+     "accepted": 200,
+     "missing": 0,
+     "extra": 0,
+     "chain": true,
+     "forgedInMemory": 0,
+     "forgedExtra": 0,
+     "forgedChain": true,
+     "edits": {
+      "tried": 20,
+      "detected": 20
+     }
+    },
+    "wire": {
+     "honest": 6,
+     "forged": 6,
+     "frames": {
+      "ask": 12,
+      "deliver": 12,
+      "other": 0
+     },
+     "bytes": 5000,
+     "hits": 0,
+     "needles": [
+      "note",
+      "rows-json",
+      "rows-text",
+      "weights-bytes"
+     ],
+     "dataBytes": 9000,
+     "control": {
+      "found": [
+       "note",
+       "rows-json",
+       "rows-text",
+       "weights-bytes"
+      ],
+      "refusedAt": "schema"
+     },
+     "afterDelete": 6,
+     "verdictsMatch": 12
+    }
+   },
+   "bad": {
+    "v": "node-weld-run/1",
+    "seed": "s",
+    "honest": {
+     "n": 200,
+     "accepted": 200,
+     "rederived": 200,
+     "aSteps": 1000,
+     "bSteps": 1000,
+     "digest": "d",
+     "first": []
+    },
+    "forged": {
+     "classes": [
+      {
+       "id": "edit-resealed",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "edit-stale-address",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "unasked-task",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "swap-relabelled",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "stale-nonce-rewritten",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "replay-twice",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-address",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-kernel",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-model",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-inputs",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "wrong-chain",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "assertion-only",
+       "expect": "schema",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "carries-verdict",
+       "expect": "schema",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "carries-rows",
+       "expect": "schema",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "empty-body",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      },
+      {
+       "id": "truncated-frame",
+       "expect": "x",
+       "n": 20,
+       "rejected": 20,
+       "atStage": 20,
+       "accepted": 0
+      }
+     ],
+     "total": 320,
+     "accepted": 0
+    },
+    "flips": {
+     "receipts": 2,
+     "tried": 100,
+     "rejected": 100,
+     "benign": 0
+    },
+    "cannot": {
+     "classes": [
+      {
+       "id": "kernel-withdrawn",
+       "expect": "x",
+       "n": 10,
+       "rejected": 10,
+       "atStage": 10,
+       "accepted": 0
+      },
+      {
+       "id": "kernel-skewed",
+       "expect": "x",
+       "n": 10,
+       "rejected": 10,
+       "atStage": 10,
+       "accepted": 0
+      },
+      {
+       "id": "over-cap",
+       "expect": "x",
+       "n": 10,
+       "rejected": 10,
+       "atStage": 10,
+       "accepted": 0
+      },
+      {
+       "id": "unasked",
+       "expect": "x",
+       "n": 10,
+       "rejected": 10,
+       "atStage": 10,
+       "accepted": 0
+      }
+     ],
+     "total": 40,
+     "accepted": 0
+    },
+    "liar": {
+     "n": 20,
+     "accepted": 0,
+     "atStage": 20
+    },
+    "oracle": {
+     "cases": 660,
+     "agree": 660
+    },
+    "memory": {
+     "accepted": 200,
+     "missing": 0,
+     "extra": 0,
+     "chain": true,
+     "forgedInMemory": 0,
+     "forgedExtra": 0,
+     "forgedChain": true,
+     "edits": {
+      "tried": 20,
+      "detected": 20
+     }
+    },
+    "wire": {
+     "honest": 6,
+     "forged": 6,
+     "frames": {
+      "ask": 12,
+      "deliver": 12,
+      "other": 0
+     },
+     "bytes": 5000,
+     "hits": 0,
+     "needles": [
+      "note",
+      "rows-json",
+      "rows-text",
+      "weights-bytes"
+     ],
+     "dataBytes": 9000,
+     "control": {
+      "found": [
+       "note",
+       "rows-json",
+       "rows-text",
+       "weights-bytes"
+      ],
+      "refusedAt": "schema"
+     },
+     "afterDelete": 6,
+     "verdictsMatch": 12
+    }
+   }
+  }
+ },
+ "boundary": {
+  "run": "node genome/lane.mjs",
+  "inLane": {
+   "v": "node-weld-run/1",
+   "seed": "s",
+   "honest": {
+    "n": 200,
+    "accepted": 200,
+    "rederived": 200,
+    "aSteps": 1000,
+    "bSteps": 400,
+    "digest": "d",
+    "first": []
+   },
+   "forged": {
+    "classes": [
+     {
+      "id": "edit-resealed",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "edit-stale-address",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "unasked-task",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "swap-relabelled",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "stale-nonce-rewritten",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "replay-twice",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "wrong-address",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "wrong-kernel",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "wrong-model",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "wrong-inputs",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "wrong-chain",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "assertion-only",
+      "expect": "schema",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "carries-verdict",
+      "expect": "schema",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "carries-rows",
+      "expect": "schema",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "empty-body",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     },
+     {
+      "id": "truncated-frame",
+      "expect": "x",
+      "n": 20,
+      "rejected": 20,
+      "atStage": 20,
+      "accepted": 0
+     }
+    ],
+    "total": 320,
+    "accepted": 0
+   },
+   "flips": {
+    "receipts": 2,
+    "tried": 100,
+    "rejected": 100,
+    "benign": 0
+   },
+   "cannot": {
+    "classes": [
+     {
+      "id": "kernel-withdrawn",
+      "expect": "x",
+      "n": 10,
+      "rejected": 10,
+      "atStage": 10,
+      "accepted": 0
+     },
+     {
+      "id": "kernel-skewed",
+      "expect": "x",
+      "n": 10,
+      "rejected": 10,
+      "atStage": 10,
+      "accepted": 0
+     },
+     {
+      "id": "over-cap",
+      "expect": "x",
+      "n": 10,
+      "rejected": 10,
+      "atStage": 10,
+      "accepted": 0
+     },
+     {
+      "id": "unasked",
+      "expect": "x",
+      "n": 10,
+      "rejected": 10,
+      "atStage": 10,
+      "accepted": 0
+     }
+    ],
+    "total": 40,
+    "accepted": 0
+   },
+   "liar": {
+    "n": 20,
+    "accepted": 0,
+    "atStage": 20
+   },
+   "oracle": {
+    "cases": 660,
+    "agree": 660
+   },
+   "memory": {
+    "accepted": 200,
+    "missing": 0,
+    "extra": 0,
+    "chain": true,
+    "forgedInMemory": 0,
+    "forgedExtra": 0,
+    "forgedChain": true,
+    "edits": {
+     "tried": 20,
+     "detected": 20
+    }
+   },
+   "wire": {
+    "honest": 6,
+    "forged": 6,
+    "frames": {
+     "ask": 12,
+     "deliver": 12,
+     "other": 0
+    },
+    "bytes": 5000,
+    "hits": 0,
+    "needles": [
+     "note",
+     "rows-json",
+     "rows-text",
+     "weights-bytes"
+    ],
+    "dataBytes": 9000,
+    "control": {
+     "found": [
+      "note",
+      "rows-json",
+      "rows-text",
+      "weights-bytes"
+     ],
+     "refusedAt": "schema"
+    },
+    "afterDelete": 6,
+    "verdictsMatch": 12
+   }
+  },
+  "outOfLane": {
+   "topping": "cheese"
+  },
+  "escalate": "kar"
+ },
+ "health": {
+  "run": "node genome/health.mjs"
+ },
+ "tombstone": {
+  "apply": "node genome/tombstone.mjs apply",
+  "restore": "node genome/tombstone.mjs restore"
+ },
+ "provenance": {
+  "repo": "sjgant80-hub/node-weld",
+  "by": "Kar, for Simon Gant",
+  "born": "2026-12-14",
+  "grownFrom": "sjgant80-hub/house-standard"
+ }
+}

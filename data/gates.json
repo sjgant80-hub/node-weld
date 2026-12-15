@@ -1,0 +1,58 @@
+{
+ "witness": "v0.7",
+ "total": 245,
+ "killed": 245,
+ "clean": true,
+ "files": {
+  "src/learn.mjs": {
+   "total": 14,
+   "killed": 14,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/receipt.mjs": {
+   "total": 29,
+   "killed": 29,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/wire.mjs": {
+   "total": 23,
+   "killed": 23,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/node.mjs": {
+   "total": 49,
+   "killed": 49,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/run.mjs": {
+   "total": 33,
+   "killed": 33,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/claims.mjs": {
+   "total": 94,
+   "killed": 94,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 3,
+   "killed": 3,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/light/**": "LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/light.test.mjs) and its store shim, byte for byte; the shim is mutation-gated in house-standard, the codec in konomi-tongue. Its sha256.mjs is the SHA-256 the kernels use, and test/learn.test.mjs and test/receipt.test.mjs check what is built on it against node:crypto",
+  "scripts/proc.mjs, scripts/twoproc.mjs": "the two-real-processes harness: a process wrapper that reads a JSON command a line and calls the gated node.handle(), and the relay that joins two of them and keeps every frame. Their logic is in the gated kernels (node, wire, run); CI runs the whole leg again (scripts/run.mjs --check) and test/proc.test.mjs runs it end to end",
+  "scripts/run.mjs, scripts/seed.mjs and the other scripts": "command-line wrappers around the gated kernels (the run, the claims file, the seal, the page build); CI runs run --check, claims-md --check and the seal check",
+  "page/app.js": "the page script: held by test/page.test.mjs (no dead button, no broken link, built exactly from its parts, the demo run end to end) and by reading the page in a browser, not by mutation"
+ }
+}

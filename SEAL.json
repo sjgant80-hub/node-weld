@@ -1,0 +1,15 @@
+{
+ "v": "node-weld-seal/1",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/claims.mjs": "b87b1702eda0ffb0629c84e84d17d773c5d07e05b312125f502375dc5f157f23",
+  "src/learn.mjs": "cf225c69d0c191c53d7b9a99d461dc7223a57d1f477bfd5242dc985e4d2dae7c",
+  "src/node.mjs": "66f384220144191c16a5dea23428694b84feae32aa93532331d74c978cafd2d6",
+  "src/receipt.mjs": "b0d5a65c248fa751588d4c76ee252d5f6118b8d121e85ed23bee37d372eafc4d",
+  "src/run.mjs": "50c016588f7590331e1c493ae21ebcde340e3b05a9d9f983f64dc7fdd1ecf847",
+  "src/wire.mjs": "6d045609e39a024fd59459975c1098d2acc166a4e49437095d9db9bbe93dfcc1",
+  "scripts/proc.mjs": "b0dac94c60019ac6d83396495d7cf7d4072483f4f071665ee5c9e0fa69abc602",
+  "scripts/twoproc.mjs": "861dc2f23491e69a830b7ba64ff05c72ed5f15ea5e729ac313dab054bd805c57",
+  "CLAIMS.md": "e2020ed9f463f18d45240cffd114158aa1026da312befddfbbd947f851a658e0"
+ }
+}
