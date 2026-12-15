@@ -12,6 +12,12 @@ export const GATED = [
   ['src/node.mjs', ['test/node.test.mjs']],
   ['src/run.mjs', ['test/run.test.mjs']],
   ['src/claims.mjs', ['test/claims.test.mjs']],
+  ['src/chain.mjs', ['test/chain.test.mjs']],
+  ['src/chainrun.mjs', ['test/chainrun.test.mjs']],
+  ['src/chainclaims.mjs', ['test/chainclaims.test.mjs']],
+  ['src/spot.mjs', ['test/spot.test.mjs']],
+  ['src/spotrun.mjs', ['test/spotrun.test.mjs']],
+  ['src/spotclaims.mjs', ['test/spotclaims.test.mjs']],
   ['genome/cell.mjs', ['test/page.test.mjs']],
 ];
 export const NOTHING_TO_MUTATE = {
@@ -19,7 +25,8 @@ export const NOTHING_TO_MUTATE = {
   'vendor/house/**': 'the house kit and its ship gate, byte for byte; gated in house-standard',
   'vendor/light/**': 'LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/light.test.mjs) and its store shim, byte for byte; the shim is mutation-gated in house-standard, the codec in konomi-tongue. Its sha256.mjs is the SHA-256 the kernels use, and test/learn.test.mjs and test/receipt.test.mjs check what is built on it against node:crypto',
   'scripts/proc.mjs, scripts/twoproc.mjs': 'the two-real-processes harness: a process wrapper that reads a JSON command a line and calls the gated node.handle(), and the relay that joins two of them and keeps every frame. Their logic is in the gated kernels (node, wire, run); CI runs the whole leg again (scripts/run.mjs --check) and test/proc.test.mjs runs it end to end',
-  'scripts/run.mjs, scripts/seed.mjs and the other scripts': 'command-line wrappers around the gated kernels (the run, the claims file, the seal, the page build); CI runs run --check, claims-md --check and the seal check',
+  'scripts/linkproc.mjs, scripts/threeproc.mjs': 'the three-real-processes harness of the second edge: a process wrapper that reads a JSON command a line and calls the gated link.handle(), and the relay that joins three of them, keeps every frame and scans C\'s own folder. Their logic is in the gated kernels (chain, chainrun, wire, node); CI runs the whole leg again (scripts/run2.mjs --check) and test/threeproc.test.mjs runs it end to end',
+  'scripts/run.mjs, scripts/run2.mjs, scripts/run3.mjs, scripts/seal2.mjs, scripts/seal3.mjs, scripts/seed.mjs and the other scripts': 'command-line wrappers around the gated kernels (the run, the claims file, the seal, the page build); CI runs run --check, claims-md --check and the seal check',
   'page/app.js': 'the page script: held by test/page.test.mjs (no dead button, no broken link, built exactly from its parts, the demo run end to end) and by reading the page in a browser, not by mutation',
 };
 

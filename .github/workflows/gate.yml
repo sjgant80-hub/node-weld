@@ -16,8 +16,16 @@ jobs:
         run: node --test test/*.test.mjs
       - name: nothing sealed has changed
         run: node scripts/seal.mjs --check
+      - name: nothing sealed for the second edge has changed
+        run: node scripts/seal2.mjs --check
+      - name: nothing sealed for round two of W8 (the spot check) has changed
+        run: node scripts/seal3.mjs --check
       - name: the sealed run, made again from nothing, is the committed run
         run: node scripts/run.mjs --check
+      - name: the sealed chain run (A to B to C), made again from nothing, is the committed chain run
+        run: node scripts/run2.mjs --check
+      - name: the sealed spot-check run (round two of W8), made again from nothing, is the committed spot run
+        run: node scripts/run3.mjs --check
       - name: the committed gate record lists every gated file, each CLEAN
         run: node scripts/gates.mjs --record
       - name: the gated files, for the mutation gate below

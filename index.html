@@ -207,9 +207,9 @@ details.honest .in{overflow-x:auto}
     <h1>Two nodes that trust nothing. <em>They still agree.</em></h1>
     <p class="sub">B asks A to do some work. A sends back a receipt. B does not believe it: B runs it again, and keeps the result only if its own run gives the same bytes.</p>
     <div class="cta"><a class="btn primary" href="#glass">Watch it, then forge it →</a><a class="btn ghost" href="#result">See the receipts</a></div>
-    <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#million">Why a million</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#buyer">For buyers</a></nav>
+    <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#chain">Second edge</a><a href="#spot">Round two</a><a href="#how">How it works</a><a href="#million">Why a million</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#buyer">For buyers</a></nav>
   </div>
-  <p class="facet" id="facet" aria-live="polite">7 claims passed · 1 failed and kept · point at a face</p>
+  <p class="facet" id="facet" aria-live="polite">20 claims passed · 2 failed and kept · point at a face</p>
 </header>
 
 <main id="main">
@@ -218,7 +218,7 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">What it is</p>
     <h2 class="claim reveal">A result is believed only by the node that re-ran it. <b>Nobody takes anybody's word.</b></h2>
     <p class="lede reveal">Today an AI result travels with a promise: trust me, I ran it. Here it travels with a receipt: the recipe, the answer and a content address. The receiver runs the recipe itself.</p>
-    <p class="lede reveal">If its own run gives the same bytes, the receipt is true and the receiver keeps it. If not, it is thrown away. The first node's data and weights never leave that node.</p>
+    <p class="lede reveal">If its own run gives the same bytes the receipt is true and is kept; if not, it is thrown away. The first node's data never leaves it.</p>
     <p class="lede reveal"><b>In plain words:</b> it is how two strangers agree on a result with no referee, no login and no shared database.</p>
   </div>
 </section>
@@ -228,7 +228,6 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">One sealed run on made-up work. <b>Every number can be made again.</b></h2>
     <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">200</span><span class="arrow">→</span><span class="now">200</span></div><div class="lab">honest receipts sent, then accepted by B&#39;s own re-run</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">320</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">forged receipts sent, then accepted</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">18365 B</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">bytes of A&#39;s rows and weights, then found on the wire</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">50%</span><span class="arrow">→</span><span class="now">100%</span></div><div class="lab">the most B&#39;s re-run should cost of A&#39;s work (the bar), then what it cost</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div></div>
-    <p class="lede reveal">The work is a toy model on invented numbers. Nothing here is a real person's data.</p>
   </div>
 </section>
 
@@ -237,12 +236,12 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
     <div class="stack reveal" id="claimStack"><div class="srow "><div class="d">W1</div><div class="nm"><b>It accepts what re-runs</b><span>200 of 200 honest asks accepted; 200 addresses re-derived</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>B accepts all 200 honest asks, and each address B worked out is the address A shipped</span></details></div></div><div class="srow "><div class="d">W2</div><div class="nm"><b>It accepts if and only if the bytes are identical</b><span>5992 of 5992 verdicts agree with the oracle</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>on every case B&#39;s verdict equals an independent oracle&#39;s: accept exactly when the delivery is the honest bytes for an ask B made and B can re-run it</span></details></div></div><div class="srow "><div class="d">W3</div><div class="nm"><b>It rejects every forgery, at the stage that should catch it</b><span>0 of 320 forged accepted; 16 of 16 classes caught at the named stage; 5430 of 5432 bit flips rejected, 2 left the receipt identical</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>none of the 320 forged receipts accepted; each of the 16 classes rejected at its named stage in all 20 cases; every bit flip rejected unless the decoded receipt is byte-identical (counted)</span></details></div></div><div class="srow "><div class="d">W4</div><div class="nm"><b>Only the address and the receipt cross the wire</b><span>12 ask and 12 deliver frames (7291 bytes) carried; 0 hits for 6 kinds of private data; the scanner found 6 of 6 in the control; 6 of 6 accepted after A&#39;s folder was gone</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>two real processes: only ask and deliver frames cross; no row, weight or private note found in them, raw or decoded; the scanner finds all of them in a leaking control and B refuses the leak; B accepts every honest ask after A&#39;s folder is gone</span></details></div></div><div class="srow "><div class="d">W5</div><div class="nm"><b>Zero shared trust</b><span>self-verdict and raw-rows refused at schema; 0 of 20 approve-everything forgeries accepted; 12 of 12 process verdicts match</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>a receipt that carries its own verdict or the raw rows is refused at the schema; an A that approves everything gets none of 20 forgeries accepted; an address alone, a &quot;trust me&quot; and an empty body are refused; B&#39;s verdict in a fresh process equals its verdict in the test process on all 12 two-process cases</span></details></div></div><div class="srow "><div class="d">W6</div><div class="nm"><b>A receipt B cannot re-run is rejected</b><span>0 of 40 accepted</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>none of 40 cannot-re-run cases accepted (kernel withdrawn, kernel version skew, work over B&#39;s own cap, a task B never asked), each at its named stage</span></details></div></div><div class="srow "><div class="d">W7</div><div class="nm"><b>B&#39;s memory holds only what B re-proved</b><span>200 accepted, 0 missing, 0 extra, 0 forged in memory; 20 of 20 journal edits detected</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>the addresses B&#39;s journal marks accepted are exactly the honest ones, no forged address among them; the chain verifies; each of 20 single edits to the journal is detected</span></details></div></div><div class="srow red"><div class="d">W8</div><div class="nm"><b>Checking is cheaper than doing</b><span>B re-ran 165575 kernel steps for A&#39;s 165575: 100% of the work</span><span class="tag rd">fail · kept</span><details class="bar"><summary>the bar, fixed before the run</summary><span>B&#39;s re-run takes at most half of A&#39;s work, in kernel steps (a pre-registered risk: a re-run receipt has to redo the work, so this was expected to fail)</span></details></div></div></div>
-    <details class="honest reveal" id="w8why"><summary>Why W8 is expected to be red, and what that means</summary><div class="in">
+    <details class="honest reveal" id="w8why"><summary>Why W8 is expected to be red, and what round two does about it</summary><div class="in">
       <p><b>W8 asks whether checking is cheaper than doing.</b> It was registered as a risk, with the bar at half, because a re-run receipt has to redo the work. The ratio is one to one.</p>
-      <p><b>This is a true limit of the idea, not a fault in the build.</b> A receipt that B can only check by re-running costs B as much as it cost A. Cheaper checks need a different kind of proof, and this build does not have one. It stays red.</p>
+      <p><b>This is a true limit of the idea, not a fault in the build.</b> A receipt that B can only check by re-running costs B as much as it cost A. Cheaper checks need a different kind of proof, and this build does not have one. It stays red, as round one. <a href="#spot">Round two</a> checks a sample of the work instead, and says what that gives up.</p>
     </div></details>
     <details class="honest reveal" id="limits"><summary>What this does not claim</summary><div class="in">
-      <p><b>The work here is re-derivable from the public ask.</b> That is why B can re-run it with A's data withheld. For work on private data a receipt can only commit to the data by hash. B could then re-run it only on data B holds. Proving a result about data B cannot see needs zero-knowledge proofs, which this does not do.</p>
+      <p><b>The work is a toy model on invented numbers, re-derivable from the public ask.</b> That is why B can re-run it with A's data withheld. For work on private data a receipt can only commit to the data by hash. B could then re-run it only on data B holds. Proving a result about data B cannot see needs zero-knowledge proofs, which this does not do.</p>
       <p><b>A receipt proves one thing.</b> This program, on this ask, gives this output. It does not show that A is honest about anything else.</p>
       <p><b>B runs its own copy of the program.</b> A receipt cannot bring code with it. The program is named by what it computes on a fixed battery, and a copy that computes anything else has another name and is refused.</p>
       <p><b>Both nodes ran on one laptop,</b> as separate processes in the sealed run and as two objects in your tab. A real network, who may ask whom, and an A that never answers are not covered.</p>
@@ -257,12 +256,12 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">Start here</p>
     <h2 class="claim reveal">Six steps in this tab. <b>Nothing to install.</b></h2>
     <ol class="steps reveal">
-      <li><b>Press "1 · B asks A for work".</b> The ask is a public recipe with a fresh label.</li>
-      <li><b>Press "2 · A does the work".</b> A keeps its rows and weights. Only an address and a receipt cross.</li>
+      <li><b>Press "1 · B asks A for work".</b> The ask is a public recipe.</li>
+      <li><b>Press "2 · A does the work".</b> A keeps its data. Only an address and a receipt cross.</li>
       <li><b>Press "3 · B re-runs it".</b> B accepts because its own run gave the same address.</li>
       <li><b>Open "Forge it".</b> Pick any of the sixteen forgeries and send it. B refuses and names the stage.</li>
-      <li><b>Press "Scan the wire".</b> Every byte that crossed is searched for A's rows and weights.</li>
-      <li><b>Press "Same bytes here?"</b> Your browser re-makes the first receipts of the sealed run and compares.</li>
+      <li><b>Press "Scan the wire".</b> Every byte that crossed is searched for A's data.</li>
+      <li><b>Press "Same bytes here?"</b> Your browser re-makes the first receipts and compares.</li>
     </ol>
   </div>
 </section>
@@ -270,7 +269,7 @@ details.honest .in{overflow-x:auto}
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust A.</span><br><span class="b">Make B re-run it.</span></h2>
-    <p class="sub2 reveal">Two nodes live in this tab, each with its own memory and data. Only the wire joins them.</p>
+    <p class="sub2 reveal">Two nodes live in this tab. Only the wire joins them.</p>
     <div class="glass reveal" style="text-align:left"><h3>The weld</h3>
       <div class="nodes">
         <div class="node"><h4>NODE A · does the work</h4><div id="nodeA">Press step 1.</div></div>
@@ -281,23 +280,70 @@ details.honest .in{overflow-x:auto}
       <div class="out" id="weldOut" aria-live="polite">Press step 1.</div>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Forge it</h3>
-      <p class="muted">B asks again and A really does the work. Then the forgery is made from the real receipt, and sent to B.</p>
+      <p class="muted">A does real work. The forgery is made from the real receipt and sent to B.</p>
       <label class="lab" for="forgery">The forgery</label>
       <select id="forgery"></select>
       <div class="row" style="margin-top:12px"><button id="forgeBtn" class="btn primary" type="button">Send the forgery to B</button></div>
       <div class="out" id="forgeOut" aria-live="polite">Pick a forgery and press the button.</div>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Did anything private cross?</h3>
-      <p class="muted">The scanner looks in every frame, raw and with the LIGHT body opened, for A's rows, A's weights in four shapes and A's private note. A leaking frame is the control: it must find all six.</p>
+      <p class="muted">The scanner searches every frame, raw and LIGHT-decoded, for A's rows, weights and note. A leaking frame is the control: it must find all six.</p>
       <div class="row"><button id="scanBtn" class="btn primary" type="button">Scan the wire</button></div>
       <div class="out" id="scanOut" aria-live="polite">Run the weld first, then press the button.</div>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Same bytes here as on the laptop?</h3>
-      <p class="muted">Your browser makes the first honest asks of the sealed run again and compares each address with the recorded one.</p>
+      <p class="muted">Your browser re-makes the first honest receipts of both edges and compares each address.</p>
       <div class="row"><button id="sameBtn" class="btn primary" type="button">Same bytes here?</button><button id="rejudge" class="btn ghost" type="button">Judge the claims again</button></div>
       <div class="out" id="sameOut" aria-live="polite">Press the button.</div>
       <p class="out" id="rejudgeOut" aria-live="polite">The claims have not been judged in this tab yet.</p>
     </div>
+  </div>
+</section>
+
+<section class="pad" id="chain">
+  <div class="wrap">
+    <p class="kline reveal">The second edge</p>
+    <h2 class="claim reveal">A to B to C. <b>C trusts neither.</b></h2>
+    <p class="lede reveal">B re-runs A, then does more work on A's result. C re-runs A itself, then B's work on it. B's word never reaches C.</p>
+    <p class="lede reveal" id="chainFacet">Sealed: 7 of 8 claims passed, 1 failed and kept.</p>
+    <div class="glass reveal" style="text-align:left"><h3>The chain</h3>
+      <div class="row"><button id="chainBtn" class="btn primary" type="button">Run the chain</button></div>
+      <div class="out" id="chainOut" aria-live="polite">Press the button.</div>
+      <label class="lab" for="chainForgery" style="margin-top:14px">Forge something on the way</label>
+      <select id="chainForgery"></select>
+      <div class="row" style="margin-top:12px"><button id="chainForgeBtn" class="btn primary" type="button">Send it to C</button><button id="chainScanBtn" class="btn ghost" type="button">Scan both wires</button></div>
+      <div class="out" id="chainForgeOut" aria-live="polite">Pick a forgery and press the button.</div>
+      <div class="out" id="chainScanOut" aria-live="polite">Run the chain first, then scan.</div>
+    </div>
+    <details class="honest reveal" id="chainClaims"><summary>The second edge's results, and its eight claims</summary><div class="in">
+      <div class="stats" id="chainReceipts"><div class="stat reveal"><div class="n"><span class="was">100</span><span class="arrow">→</span><span class="now">100</span></div><div class="lab">honest chains sent, then accepted by C&#39;s own two re-runs</div><a class="src" href="data/chain.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">480</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">forged receipts sent along the chain, then accepted</div><a class="src" href="data/chain.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">43884 B</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">bytes of A&#39;s and B&#39;s rows and weights, then found on the wire</div><a class="src" href="data/chain.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">50%</span><span class="arrow">→</span><span class="now">100%</span></div><div class="lab">the most C&#39;s two re-runs should cost of the work done (the bar), then what they cost</div><a class="src" href="data/chain.json">receipt: the recorded run ↗</a></div></div>
+      <div class="stack" id="chainStack"><div class="srow "><div class="d">C1</div><div class="nm"><b>It accepts what re-runs, end to end</b><span>100 of 100 chains accepted by C (B accepted 100 upstreams, C re-ran 100); 100 addresses re-derived</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>all 100 honest chains: B accepts A by its own re-run, C accepts A&#39;s receipt by its own re-run, and C accepts B&#39;s delivery by its own re-run; the address C worked out for B&#39;s delivery is the one B shipped and the one an independent reference works out</span></details></div></div><div class="srow "><div class="d">C2</div><div class="nm"><b>It accepts if and only if the bytes are identical, at both stages</b><span>6166 of 6166 verdicts agree with the oracle</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>on every case C&#39;s verdict, at the audit and at the delivery, equals an independent oracle&#39;s: accept exactly when the bytes are the honest bytes, for an ask C made, that C can re-run</span></details></div></div><div class="srow "><div class="d">C3</div><div class="nm"><b>It rejects every forgery, at the stage that should catch it</b><span>0 of 480 forged accepted; 24 of 24 classes caught at the named stage; 5396 of 5416 bit flips rejected, 20 left the receipt identical</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>none of the 480 forged receipts accepted (9 classes against the upstream, 15 against B&#39;s delivery); each of the 24 classes rejected at its named stage in all 20 cases; every bit flip of either body rejected unless the decoded receipt is byte-identical (counted)</span></details></div></div><div class="srow "><div class="d">C4</div><div class="nm"><b>Only addresses and receipts cross, across both edges</b><span>24 ask and 36 deliver frames (19617 bytes) carried; 0 hits in them and 0 in C&#39;s folder for 6 kinds of private data; the scanner found 6 of 6 in the control; 4 of 4 accepted after A&#39;s and B&#39;s folders were gone</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>three real processes: only ask and deliver frames cross; no row, weight or private note of A or B found in any frame or in C&#39;s own folder, raw or decoded; the scanner finds all of them in a leaking control and in B&#39;s own folder, and C refuses the leak; C accepts every honest chain after A&#39;s and B&#39;s folders are gone</span></details></div></div><div class="srow "><div class="d">C5</div><div class="nm"><b>Zero shared trust across the chain</b><span>verdict and raw-rows refused at schema; swap, forged and ignored upstreams refused at inputs; 0 of 20 fabricated upstreams accepted; 29 of 29 process verdicts match</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>a delivery or an upstream that carries its own verdict or the raw rows is refused at the schema; none of 20 chains with an upstream fabricated by an approve-everything A is accepted, each refused at C&#39;s own re-run of A; work done on a different valid upstream, a forged upstream or no upstream is refused at the inputs; C&#39;s verdicts in a fresh process equal its verdicts in the test process on every three-process case</span></details></div></div><div class="srow "><div class="d">C6</div><div class="nm"><b>What C cannot re-run is rejected</b><span>0 of 70 accepted</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>none of 70 cannot-re-run cases accepted (no learn/1, another learn/1, an upstream over C&#39;s cap, an upstream never audited, a delivery over C&#39;s cap, an upstream lost, a task C never asked), each at its named stage</span></details></div></div><div class="srow "><div class="d">C7</div><div class="nm"><b>C&#39;s memory holds only what C re-proved</b><span>100 accepted and 100 audited, 0 missing, 0 extra, 0 forged in memory; 40 of 40 edits detected</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>the addresses C&#39;s journal marks accepted are exactly the honest deliveries and the upstreams its ledger marks audited are exactly the honest ones, no forged address in either; both hash chains verify; each of 40 single edits (20 to each) is detected</span></details></div></div><div class="srow red"><div class="d">C8</div><div class="nm"><b>Checking a chain is cheaper than doing it</b><span>C re-ran 170594 kernel steps for the 170594 A and B did: 100% of the work</span><span class="tag rd">fail · kept</span><details class="bar"><summary>the bar, fixed before the run</summary><span>C&#39;s two re-runs together (A&#39;s work and B&#39;s) take at most half of the work A and B did, in kernel steps (a pre-registered risk: C cannot take B&#39;s word for A&#39;s half, so it redoes both and this was expected to fail)</span></details></div></div></div>
+      <p><b>C8 is red, as registered.</b> C cannot take B's word for A's half, so it re-runs both halves. Checking a chain costs the sum of the work in it, and this build does not make a long chain cheap to check.</p>
+      <p><b>How B's work depends on A's.</b> B's kernel is bound to one upstream receipt by its address. The task it trains on comes from A's result, and its receipt commits to that address. Work done on any other upstream, a forged one, or none, re-runs to other bytes.</p>
+      <p><b>What it does not cover.</b> A chain of two. An upstream must be a receipt C can re-run alone. A node serves one upstream's refinement at a time. No network, no identity, no rate limit: a hostile B can still make C spend compute. The estate's cube-law has not been re-proven on the trio.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="spot">
+  <div class="wrap">
+    <p class="kline reveal">Round two of the red claim</p>
+    <h2 class="claim reveal">Check a sample. <b>Don't re-run the lot.</b></h2>
+    <p class="lede reveal">W8 stays red: a re-run costs what the work cost. Here A commits to its whole trace, and B recomputes only 8 steps it draws at random. A spot check, not a proof.</p>
+    <p class="lede reveal" id="spotFacet">Sealed: 6 of 6 claims passed. W8 stays red as round one.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Spot-check a trace</h3>
+      <div class="row"><button id="spotBtn" class="btn primary" type="button">Check a trace</button><button id="spotForgeBtn" class="btn ghost" type="button">Forge one step, 30 times</button></div>
+      <div class="out" id="spotOut" aria-live="polite">Press the button.</div>
+      <div class="out" id="spotForgeOut" aria-live="polite">Press the second button to see how often one wrong step slips through.</div>
+    </div>
+    <details class="honest reveal" id="spotClaims"><summary>Round two: the results, and its six claims</summary><div class="in">
+      <div class="stats" id="spotReceipts"><div class="stat reveal"><div class="n"><span class="was">100%</span><span class="arrow">→</span><span class="now">22%</span></div><div class="lab">of a re-run: what round one cost, then what the spot check costs</div><a class="src" href="data/spot.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">320</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">forged receipts sent, then accepted</div><a class="src" href="data/spot.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">600</span><span class="arrow">→</span><span class="now">422</span></div><div class="lab">receipts with one wrong leaf of 28 sent, then accepted: it is a spot check</div><a class="src" href="data/spot.json">receipt: the recorded run ↗</a></div></div>
+      <div class="stack" id="spotStack"><div class="srow "><div class="d">S1</div><div class="nm"><b>It accepts what is true</b><span>100 of 100 honest asks accepted; 100 give learn/1&#39;s model, steps, hits and errors exactly</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>B&#39;s spot check accepts all 100 honest asks, and for each the model, steps, test hits and training errors in the receipt are exactly what learn/1 gives for the same ask</span></details></div></div><div class="srow "><div class="d">S2</div><div class="nm"><b>Checking is cheaper than doing</b><span>the check cost 4902049 ops for the 21875381 of a re-run: 22%; the dearest single ask 33%; A paid 117% of a plain run to build the tree</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>over the 100 honest asks B&#39;s spot check costs at most 40% of the re-run, in ops with every hash counted, and no single ask costs more than 60%</span></details></div></div><div class="srow "><div class="d">S3</div><div class="nm"><b>It is sound to its stated bound</b><span>diverge 4/28: 61 of 300 accepted (at most 111); diverge 7/28: 21 of 300 accepted (at most 45); diverge 14/28: 0 of 300 accepted (at most 4); inflate 4/28: 72 of 300 accepted (at most 111); inflate 7/28: 19 of 300 accepted (at most 45); inflate 14/28: 0 of 300 accepted (at most 4); splice 4/28: 13 of 300 accepted (at most 111); splice 7/28: 3 of 300 accepted (at most 45); splice 14/28: 0 of 300 accepted (at most 4)</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>for each of nine cells (diverge, inflate, splice × 4, 7 and 14 wrong leaves of 28) B accepts at most (1 − t/L)^8 of the 300 forged traces, plus three standard errors; every trace is really a forgery</span></details></div></div><div class="srow "><div class="d">S4</div><div class="nm"><b>The sixteen forgery classes are refused, each at its stage</b><span>0 of 320 forged accepted; 16 of 16 classes caught at the named stage; 420 of 420 verdicts agree with the oracle</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>none of the 320 forged receipts accepted; each of the 16 classes rejected at its named stage in all 20 cases; B&#39;s verdict equals an independent oracle&#39;s on every case</span></details></div></div><div class="srow "><div class="d">S5</div><div class="nm"><b>Only the sampled checkpoints cross</b><span>140 states shown in 20 asks, all of them sampled; 0 other states and 0 rows on the wire; at most 8 distinct states in one ask</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>across 20 honest asks no row of A&#39;s and no model state of the trace is on the wire except the states entering the sampled leaves; the scanner finds those, finds nothing else, and at most 8 distinct states are shown per ask</span></details></div></div><div class="srow "><div class="d">S6</div><div class="nm"><b>Where it does not pay or protect (measured, registered)</b><span>one wrong leaf of 28 was caught 178 times in 600 (171 expected, 8 in 28); on 3-leaf work the check cost 227% of a re-run</span><span class="tag cy">pass</span><details class="bar"><summary>the bar, fixed before the run</summary><span>a single wrong leaf of 28 is detected with a frequency within three standard errors of 8/28 (the bound is tight); on work too small to pay (3 leaves, all checked) the check costs more than the re-run</span></details></div></div></div>
+      <p><b>How it works.</b> A does the work as leaves: 64 rows of one epoch each, then the test rows. Each leaf records the model after it and its sums. The leaves are folded into a Merkle sum tree, and the root is the receipt's chain field. B draws 8 leaves from its own secret and A's root, takes the model that entered each, regenerates the rows from the public ask, and requires its own leaf to be the one the root commits to.</p>
+      <p><b>What it costs, and where it stops paying.</b> Cost is counted in ops, hashes included: one for a multiply-add or a draw, 64 for a SHA-256 compression. On work big enough to have 54 or more leaves the check costs a fraction of a re-run. On work too small, where B must check every leaf, it costs more than a re-run. S6 measures both.</p>
+      <p><b>What it does not protect against.</b> If t of L leaves are wrong, B accepts with probability at most (1 − t/L)^8. One wrong leaf in 28 gets through about 7 times in 10. Use it where a catch is priced by repetition (an audit, a stake), raise k, or fall back to the full re-run.</p>
+      <p><b>What B sees.</b> The model at the sampled checkpoints, and nothing else of A's. The weld of round one sent no weights; a spot check cannot. S5 counts exactly what crossed.</p>
+    </div></details>
   </div>
 </section>
 
@@ -322,7 +368,7 @@ details.honest .in{overflow-x:auto}
       </g>
       <g style="fill:var(--cyan)"><polygon points="270,95 282,89 282,101"/><polygon points="690,160 678,154 678,166"/></g>
     </svg>
-    <p class="lede reveal">B reads a delivery through ten gates in order. The first that fails ends it, and B writes down which. Only a delivery that passes all ten is accepted.</p>
+    <p class="lede reveal">B reads a delivery through ten gates in order. The first that fails ends it.</p>
     <details class="honest reveal" id="gates"><summary>The ten gates, in order</summary><div class="in">
     <ol>
       <li><b>wire:</b> the bytes are exactly one of the two frames.</li>
@@ -343,18 +389,20 @@ details.honest .in{overflow-x:auto}
 <section class="pad alt" id="million">
   <div class="wrap">
     <p class="kline reveal">Why this is the seed of a million</p>
-    <h2 class="claim reveal">The hard part is the first edge. <b>Two nodes done right is the pattern for all of them.</b></h2>
-    <p class="lede reveal">One giant central model needs everyone to hand over their data and trust one owner. A million sovereign nodes need only one rule: nothing joins the shared graph unless the node that takes it has proved it again.</p>
-    <p class="lede reveal">Each node is complete: its own gate, memory and data, and the right to refuse. Between nodes crosses only a receipt, folded to an address anyone can re-run.</p>
-    <p class="lede reveal">Strangers can federate with no central authority. A bad result cannot spread, because every node that takes it must re-prove it.</p>
-    <p class="lede reveal"><b>This build proves the first edge, on one laptop, on synthetic work.</b> It does not prove the million.</p>
+    <h2 class="claim reveal">The first edge is the hard part. <b>The second shows it composes.</b></h2>
+    <details class="honest reveal" id="whyMillion"><summary>Why that scales, in three paragraphs</summary><div class="in">
+      <p>One giant central model needs everyone to hand over their data and trust one owner. A million sovereign nodes need only one rule: nothing joins unless the node that takes it has proved it again.</p>
+      <p>Each node is complete: its own gate, memory and data, and the right to refuse. Between nodes crosses only a receipt, folded to an address anyone can re-run.</p>
+      <p>Strangers can federate with no central authority. A bad result cannot spread, because every node that takes it must re-prove it.</p>
+    </div></details>
+    <p class="lede reveal"><b>This build proves two edges, A to B to C, on one laptop, on synthetic work.</b> It does not prove the million.</p>
   </div>
 </section>
 
 <section class="pad" id="blueprint">
   <div class="wrap">
     <p class="kline reveal">Blueprint</p>
-    <h2 class="claim reveal">Six small kernels. <b>Each one is attacked until nothing survives.</b></h2>
+    <h2 class="claim reveal">Nine small kernels. <b>Each one is attacked until nothing survives.</b></h2>
     <details class="honest reveal" id="organs"><summary>The organs, one by one</summary><div class="in">
       <table class="mtab"><tr><th>File</th><th>What it does</th></tr>
       <tr><td><code>src/learn.mjs</code></td><td>The work: a tiny integer perceptron on synthetic rows. Integers only, so every machine gives the same bytes.</td></tr>
@@ -363,6 +411,9 @@ details.honest .in{overflow-x:auto}
       <tr><td><code>src/node.mjs</code></td><td>A node: memory as a hash-chained journal, the ten-stage gate, the right to say no.</td></tr>
       <tr><td><code>src/run.mjs</code></td><td>The sealed battery: honest asks, sixteen forgeries, every bit flipped, receipts B cannot re-run, a liar, and an oracle that rules on each verdict.</td></tr>
       <tr><td><code>src/claims.mjs</code></td><td>The eight claims, ruled from the recorded run and nothing else.</td></tr>
+      <tr><td><code>src/chain.mjs</code></td><td>The second edge: <code>refine/1</code>, bound to one upstream receipt; the audit, a verify by a node that did not ask; the ledger of audits; and the link that joins a node to a chain.</td></tr>
+      <tr><td><code>src/chainrun.mjs</code></td><td>The chain battery: honest chains, 24 forgeries against the upstream and against B's work, every bit flipped, work C cannot re-run, a liar, and an oracle.</td></tr>
+      <tr><td><code>src/chainclaims.mjs</code></td><td>The second edge's eight claims, ruled from the recorded chain run and nothing else.</td></tr>
       <tr><td><code>vendor/light</code></td><td>LIGHT, the estate's own codec, byte for byte as pinned.</td></tr></table>
       <h3>Credit</h3>
       <p><b>The cube and LIGHT are Thomas Frumkin's.</b> A node is built in the cube frame, its parts around a gate in the centre, and the receipt crosses in his LIGHT codec.</p>
@@ -377,7 +428,7 @@ details.honest .in{overflow-x:auto}
   <div class="wrap">
     <p class="kline reveal">Adoption</p>
     <h2 class="claim reveal">Use the idea today. <b>Where the recipe can be re-run, a receipt can replace a promise.</b></h2>
-    <p class="lede reveal">A supplier says its model scores 91 on a public test. Today you take the number on trust. With a receipt you run the same test on your own machine and keep the number only if it matches.</p>
+    <p class="lede reveal">A supplier says its model scores 91 on a public test. With a receipt you run the test yourself and keep the number only if it matches.</p>
     <details class="honest reveal" id="rollout"><summary>How a team would roll it out</summary><div class="in">
       <ol>
         <li><b>Pick one recipe</b> that is deterministic: a test suite, an evaluation, a build. Pin it by what it computes.</li>
@@ -1723,6 +1774,986 @@ function receipts(run) {
 return { REG, CLAIMS, verdicts, receipts };
 })();
 
+// src/chain.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const M_CHAIN = (() => {
+// chain.mjs — the second edge: A to B to C. Edge one (src/node.mjs) lets B accept A's work only by re-running it. Here B
+// does more work ON TOP of A's result, and C, who trusts neither, accepts B's work only by re-running it too, and A's
+// before it. C never reads B's journal or B's word: it audits the upstream receipt itself, then re-runs B's.
+//
+//   refine/1      B's kernel, bound to ONE upstream receipt (by address). The task it trains on is derived from A's result,
+//                 and the receipt's input commitment commits to A's address, so a delivery made on any other upstream
+//                 (a different one, a forged one, none) re-runs to other bytes. The kernel's identity (its sha) names the
+//                 upstream, so an ask for it says which upstream it means.
+//   audit         a verify by a node that did not ask: every check of node.verify except the two that belong to an ask
+//                 (bound, replay). It opens the receipt, re-runs the work, and only then keeps the receipt as an upstream.
+//   createLink    a node (src/node.mjs, unchanged) plus what a chain needs: the upstreams it has itself verified, a ledger
+//                 (its own hash-chained memory of its audits), and the right to say no.
+//
+//   link.take(bytes)         B: verify an edge-one delivery by re-run (as before), and keep it as an upstream if accepted
+//   link.audit(bytes)        C: re-run an upstream receipt C did not ask for; keep it if identical
+//   link.askOn(addr, params) C: ask for refine/1 on an upstream C has audited
+//   link.work(bytes)         A: the work as before; B: also refine/1, for any upstream B holds
+//   link.verify(bytes)       C: verify a delivery of refine/1 by re-run, on the upstream it was asked for
+const { LEARN } = M_LEARN;
+const { canon, ascii, isAsk, parseCanonical, openReceipt } = M_RECEIPT;
+const { parseFrame, toHex, fromHex } = M_WIRE;
+const { createNode, chainOk, ZERO, DEFAULT_CAP } = M_NODE;
+const { sha256, hex } = LIGHT_SHA;
+
+const REFINE = 'refine/1';
+
+/** the task of a refinement: B's seed mixed with the first 32 bits of the upstream's chain hash, kept in the seed's range */
+const seedFrom = (up, t) => (t.seed ^ parseInt(up.receipt.result.chain.slice(0, 8), 16)) & 0x7fffffff;
+
+/** refine/1 over an upstream { addr, receipt }: the same training run on a task only that upstream gives, committed to its address */
+function refineRun(up, t) {
+  const o = LEARN.run({ ...t, seed: seedFrom(up, t) });
+  return { result: o.result, inputCommit: hex(sha256(ascii(`${REFINE}|${up.addr}|${o.inputCommit}`))), held: o.held };
+}
+
+const UPS = [{ addr: 'lt1-' + '0'.repeat(64), receipt: { result: { chain: '0f'.repeat(32) } } }, { addr: 'lt1-' + '1'.repeat(64), receipt: { result: { chain: 'a5'.repeat(32) } } }];
+const TASKS = [{ seed: 1, n: 8, dim: 2, epochs: 2 }, { seed: 2147483647, n: 12, dim: 3, epochs: 3 }];
+/** what refine/1 computes on a fixed battery, so a copy that computes anything else has another identity */
+const fingerprint = () => hex(sha256(ascii(UPS.flatMap((u) => TASKS.map((t) => { const o = refineRun(u, t); return JSON.stringify(o.result) + o.inputCommit; })).join('\n'))));
+const FP = fingerprint();
+const refineSha = (addr) => hex(sha256(ascii(`nodeweld/refine/1\0${FP}\0${addr}`)));
+const refineFor = (up) => Object.freeze({ name: REFINE, sha: refineSha(up.addr), run: (t) => refineRun(up, t), cost: LEARN.cost, wellFormed: LEARN.wellFormed });
+
+/** a hash-chained append-only memory of its own, for what a node does that the node's journal does not record (its audits) */
+function createLedger(store = null) {
+  const saved = store ? store.load('ledger') : undefined;
+  if (saved !== undefined && !chainOk(saved)) throw new Error('memory damaged: the ledger does not chain');
+  const entries = saved ?? [];
+  return {
+    entries: () => entries.slice(),
+    chainOk: () => chainOk(entries),
+    append(kind, fields) {
+      const e = { seq: entries.length, prev: entries.length ? entries[entries.length - 1].h : ZERO, kind, ...fields };
+      entries.push({ ...e, h: hex(sha256(ascii(canon(e)))) });
+      if (store) store.save('ledger', entries);
+    },
+  };
+}
+
+function createLink({ name, seedText = name, cap = DEFAULT_CAP, note = '', store = null } = {}) {
+  const node = createNode({ name, seedText, cap, note, store, kernels: { [LEARN.name]: LEARN } });
+  const ledger = createLedger(store);
+  const ups = (store && store.load('ups')) || {}, bound = (store && store.load('bound')) || {};
+  const keep = (addr, receipt) => { ups[addr] = receipt; if (store) store.save('ups', ups); };
+  // refine/1 is registered for one upstream at a time: the one this call is about, or none
+  const bindTo = (addr) => {
+    const receipt = ups[addr];
+    if (receipt) node.kernels[REFINE] = refineFor({ addr, receipt }); else delete node.kernels[REFINE];
+  };
+
+  const ask = (p = {}) => node.ask({ ...p, kernel: LEARN.name });
+
+  function work(bytes) {
+    const f = parseFrame(bytes), p = f.kind === 'ask' ? parseCanonical(f.text) : null;
+    const a = p && p.ok && isAsk(p.value) && p.value.kernel === REFINE ? p.value : null;
+    bindTo(a ? Object.keys(ups).find((x) => refineSha(x) === a.kernelSha) : undefined);
+    return node.work(bytes);
+  }
+
+  function take(bytes) {
+    const v = node.verify(bytes);
+    if (v.accept) { const f = parseFrame(bytes); keep(f.addr, openReceipt(f.addr, f.body).receipt); }
+    return v;
+  }
+
+  function audit(bytes) {
+    const no = (stage, why, addr = '') => { ledger.append('audit-reject', { stage, addr }); return { accept: false, stage, why }; };
+    const f = parseFrame(bytes);
+    if (!f.ok || f.kind !== 'deliver') return no('wire', f.ok ? 'not a delivery' : f.why);
+    const o = openReceipt(f.addr, f.body);
+    if (!o.ok) return no(o.stage, o.why, f.addr);
+    const r = o.receipt, k = r.ask.kernel === LEARN.name ? node.kernels[LEARN.name] : undefined;
+    if (!k || k.sha !== r.ask.kernelSha) return no('kernel', 'C cannot re-run this kernel', f.addr);
+    if (k.cost(r.ask) > node.policy.cap) return no('cap', 'over C\'s own cap', f.addr);
+    const again = k.run(r.ask);
+    if (again.inputCommit !== r.inputCommit) return no('inputs', 'not the inputs C derived', f.addr);
+    if (canon(again.result) !== canon(r.result)) return no('rerun', 'C\'s re-run gave other bytes', f.addr);
+    keep(f.addr, r);
+    ledger.append('audit', { addr: f.addr, steps: again.result.steps });
+    return { accept: true, addr: f.addr, steps: again.result.steps };
+  }
+
+  function askOn(addr, p = {}) {
+    if (!Object.hasOwn(ups, addr)) return { ok: false, why: 'upstream' };
+    bindTo(addr);
+    const r = node.ask({ ...p, kernel: REFINE });
+    if (r.ok) { bound[r.ask.nonce] = addr; if (store) store.save('bound', bound); }
+    return r;
+  }
+
+  function verify(bytes) {
+    const f = parseFrame(bytes), o = f.kind === 'deliver' ? openReceipt(f.addr, f.body) : null;
+    bindTo(o && o.ok ? bound[o.receipt.ask.nonce] : undefined);
+    return node.verify(bytes);
+  }
+
+  const audited = () => ledger.entries().filter((e) => e.kind === 'audit').map((e) => e.addr);
+
+  function handle(c) {
+    if (!c || typeof c !== 'object') return { ok: false, why: 'command' };
+    const frame = (r) => (r.ok ? { ok: true, frame: toHex(r.bytes), ask: r.ask, addr: r.addr, steps: r.steps } : r);
+    if (c.cmd === 'ask') return frame(ask(c.params));
+    if (c.cmd === 'askOn') return frame(askOn(c.addr, c.params));
+    if (c.cmd === 'work') return frame(work(fromHex(c.frame)));
+    if (c.cmd === 'take') return take(fromHex(c.frame));
+    if (c.cmd === 'audit') return audit(fromHex(c.frame));
+    if (c.cmd === 'verify') return verify(fromHex(c.frame));
+    if (c.cmd === 'accepted') return { ok: true, accepted: node.accepted(), audited: audited() };
+    return { ok: false, why: 'command' };
+  }
+
+  return { name, node, kernels: node.kernels, ups, ledger, ask, askOn, work, take, audit, verify, accepted: () => node.accepted(), audited, handle };
+}
+return { REFINE, seedFrom, refineRun, fingerprint, refineSha, refineFor, createLedger, createLink };
+})();
+
+// src/chainrun.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const M_CHAINRUN = (() => {
+// chainrun.mjs — the sealed chain run's in-process legs: the honest chains, the forged chains (against the upstream C
+// audits and against B's delivery), the bit flips, what C cannot re-run, the liars, C's memory. The three-real-processes
+// leg is made by scripts/threeproc.mjs and joined to this record by scripts/run2.mjs. Everything is deterministic from
+// SEED2, so the run can be made again from nothing and must come out as the same bytes.
+//
+// Every case is held to an ORACLE that does not use C's audit() or verify(): C accepts if and only if the bytes are the
+// exact bytes an honest re-derivation gives (A's receipt for B's ask; B's refine/1 receipt for C's ask, on that upstream).
+const { LEARN, rng, draw } = M_LEARN;
+const { canon, seal, address, RECEIPT_V } = M_RECEIPT;
+const { frameDeliver, parseFrame } = M_WIRE;
+const { chainOk } = M_NODE;
+const { createLink, refineRun } = M_CHAIN;
+const { seedOf, paramsFor, flipHex, copy, reference, oracle, contextOf, FORGERIES, EDITS, editLeg, NOTE } = M_RUN;
+const { sha256, hex } = LIGHT_SHA;
+const { ascii } = M_RECEIPT;
+
+const SEED2 = 'node-weld/chain/1';
+const NOTE_A = NOTE;
+const NOTE_B = 'a-private-note-of-node-b-5c8e2a91f06d';
+const stream = (text) => rng(seedOf(`${SEED2}|${text}`));
+const reframe = (obj, addr) => { const s = seal(obj); return frameDeliver(addr ?? s.addr, s.body); };
+const links = (tag) => ['A', 'B', 'C'].map((n) => createLink({ name: n, seedText: `${SEED2}|${n}|${tag}`, note: n === 'A' ? NOTE_A : n === 'B' ? NOTE_B : '' }));
+/** true when every link's journal and every link's ledger is an unbroken hash chain */
+const chainsOk = (ls) => ls.every((n) => n.node.chainOk() && n.ledger.chainOk());
+const tally = () => ({ cases: 0, agree: 0 });
+const judged = (t, got, want) => { t.cases++; if (got === want) t.agree++; };
+
+/** what an honest B's delivery for this ask, on this upstream { addr, receipt }, must carry, byte for byte */
+function refineReference(ask, up) {
+  const o = refineRun(up, ask), receipt = { ask, inputCommit: o.inputCommit, result: o.result, v: RECEIPT_V };
+  return { addr: address(receipt), text: canon(receipt) };
+}
+/** an honest delivery of refine/1, done; the pieces a forger starts from (what contextOf is for edge one) */
+function refineContext(ask, bytes, up) {
+  const f = parseFrame(bytes), o = refineRun(up, ask), receipt = { ask, inputCommit: o.inputCommit, result: o.result, v: RECEIPT_V };
+  return { ask, bytes, addr: f.addr, body: f.body, r: () => copy(receipt), held: o.held, up };
+}
+
+/** edge one: B asks A, A works, B re-runs and accepts. `up` is what A's delivery is, as an upstream; `ref` is its honest address */
+function edgeOne(A, B, r, lo = 3, hi = 8) {
+  const a = B.ask(paramsFor(r, lo, hi)), w = A.work(a.bytes), take = B.take(w.bytes), up = contextOf(a.ask, w.bytes);
+  return { a, w, take, up, ref: reference(a.ask), upstream: { addr: reference(a.ask).addr, receipt: up.r() } };
+}
+/** edge two: C asks B for refine/1 on the upstream C has audited; B works */
+function edgeTwo(B, C, e, r) {
+  const c = C.askOn(e.upstream.addr, paramsFor(r)), wb = B.work(c.bytes);
+  return { c, wb, down: refineContext(c.ask, wb.bytes, e.upstream), ref: refineReference(c.ask, e.upstream) };
+}
+/** a chain up to B's delivery: C has audited A's delivery before it asks, and has not yet verified B's */
+function chainTo(A, B, C, ra, rb) {
+  const e = edgeOne(A, B, ra), au = C.audit(e.w.bytes);
+  return { e, au, ...edgeTwo(B, C, e, rb) };
+}
+/** a whole honest chain, C's verdict on B's delivery included */
+function chain(A, B, C, ra, rb) {
+  const k = chainTo(A, B, C, ra, rb);
+  return { ...k, v: C.verify(k.wb.bytes) };
+}
+
+// forgeries against the upstream receipt C audits: the same forgeries edge one met, and the stage of the audit that catches each
+const pick = (id) => FORGERIES.find((f) => f.id === id);
+const UP = [
+  ['edit-resealed', 'rerun'], ['edit-stale-address', 'address'], ['wrong-address', 'address'], ['wrong-kernel', 'kernel'], ['wrong-inputs', 'inputs'],
+  ['carries-verdict', 'schema'], ['empty-body', 'light'], ['truncated-frame', 'wire'],
+].map(([id, expect]) => ({ id, expect, where: 'up', make: pick(id).make })).concat([
+  { id: 'unknown-kernel', expect: 'kernel', where: 'up', make: (c) => { const r = c.r(); r.ask.kernel = 'other/1'; return reframe(r); } },
+]);
+const over = (c, up) => { const r = c.r(), o = refineRun(up, c.ask); r.result = o.result; r.inputCommit = o.inputCommit; return reframe(r); };
+// forgeries against B's delivery of refine/1: edge one's, then the four only a chain has
+const DOWN = ['edit-resealed', 'wrong-address', 'wrong-kernel', 'wrong-inputs', 'wrong-chain', 'stale-nonce-rewritten', 'replay-twice', 'carries-verdict', 'carries-rows', 'empty-body', 'truncated-frame']
+  .map((id) => ({ ...pick(id), where: 'down' })).concat([
+    { id: 'swap-upstream', expect: 'inputs', needs: 'other', where: 'down', make: (c) => over(c, c.other.up) },
+    { id: 'forged-upstream', expect: 'inputs', where: 'down', make: (c) => { const r = copy(c.up.receipt); r.result.testCorrect = r.result.testCorrect === r.result.testN ? r.result.testN - 1 : r.result.testCorrect + 1; return over(c, { addr: address(r), receipt: r }); } },
+    { id: 'ignore-upstream', expect: 'inputs', where: 'down', make: (c) => { const r = c.r(), o = LEARN.run(c.ask); r.result = o.result; r.inputCommit = o.inputCommit; return reframe(r); } },
+    { id: 'splice-edge1', expect: 'bound', where: 'down', make: (c) => c.upBytes },
+  ]);
+const CLASSES = [...UP, ...DOWN];
+
+/** the honest battery: A works, B accepts, C audits A and accepts B's work; every address follows from the seed */
+function honestLeg(count = 100) {
+  const [A, B, C] = links('honest'), ra = stream('honest|a'), rb = stream('honest|b'), or = tally(), addrs = [], ups = [];
+  let take = 0, audited = 0, accepted = 0, same = 0, aSteps = 0, bSteps = 0, auditSteps = 0, verifySteps = 0;
+  for (let i = 0; i < count; i++) {
+    const k = chain(A, B, C, ra, rb);
+    judged(or, k.au.accept, oracle(k.e.ref, k.e.w.bytes));
+    judged(or, k.v.accept, oracle(k.ref, k.wb.bytes));
+    addrs.push(k.wb.addr); ups.push(k.e.w.addr);
+    if (k.e.take.accept) take++;
+    if (k.au.accept) { audited++; auditSteps += k.au.steps; aSteps += k.e.w.steps; }
+    if (k.v.accept) { accepted++; verifySteps += k.v.steps; bSteps += k.wb.steps; if (k.v.addr === k.ref.addr) same++; }
+  }
+  const got = C.accepted(), aud = C.audited();
+  return {
+    honest: { n: count, take, audited, accepted, rederived: same, aSteps, bSteps, auditSteps, verifySteps, digest: hex(sha256(ascii(addrs.join('')))), first: addrs.slice(0, 3) },
+    memoryHonest: {
+      accepted: got.length, missing: addrs.filter((x) => !got.includes(x)).length, extra: got.filter((x) => !addrs.includes(x)).length,
+      audited: aud.length, auditedMissing: ups.filter((x) => !aud.includes(x)).length, auditedExtra: aud.filter((x) => !ups.includes(x)).length,
+      chain: chainsOk([A, B, C]),
+    },
+    journal: C.node.journal(), ledger: C.ledger.entries(), oracle: or,
+  };
+}
+
+/** the forged battery: every class, `per` cases each. The upstream classes meet one C (which must audit nothing); the delivery classes another */
+function forgedLeg(per = 20, classes = CLASSES) {
+  const [A, B, Cup] = links('forged|up'), [, , Cdown] = links('forged|down'), or = tally(), forgedAddrs = new Set(), firsts = [], honestUps = new Set(), rows = [];
+  let accepted = 0, total = 0;
+  for (const cls of classes) {
+    const r = stream(`forged|${cls.where}|${cls.id}`), rb = stream(`forged|${cls.where}|${cls.id}|b`), row = { id: cls.id, where: cls.where, expect: cls.expect, n: per, rejected: 0, atStage: 0, accepted: 0 };
+    for (let i = 0; i < per; i++) {
+      let bytes, v, want;
+      if (cls.where === 'up') {
+        const e = edgeOne(A, B, r);
+        bytes = cls.make(e.up, i); v = Cup.audit(bytes); want = oracle(e.ref, bytes);
+      } else {
+        const k = chainTo(A, B, Cdown, r, rb), c = k.down;
+        honestUps.add(k.e.w.addr);
+        c.upBytes = k.e.w.bytes;
+        if (cls.needs === 'other') { const o = chainTo(A, B, Cdown, r, rb); c.other = o.down; honestUps.add(o.e.w.addr); }
+        if (cls.first) { const f = Cdown.verify(c.bytes); if (f.accept) firsts.push(c.addr); }
+        bytes = cls.make(c, i); v = Cdown.verify(bytes); want = oracle(k.ref, bytes, { open: cls.open ?? true });
+      }
+      const f = parseFrame(bytes);
+      if (f.ok && f.kind === 'deliver' && !cls.first) forgedAddrs.add(f.addr);
+      judged(or, v.accept, want);
+      total++;
+      if (v.accept) { accepted++; row.accepted++; } else { row.rejected++; if (v.stage === cls.expect) row.atStage++; }
+    }
+    rows.push(row);
+  }
+  const got = Cdown.accepted(), aud = Cdown.audited();
+  return {
+    forged: { classes: rows, total, accepted },
+    memoryForged: {
+      accepted: got.length, extra: got.filter((x) => !firsts.includes(x)).length, forgedInMemory: got.filter((x) => forgedAddrs.has(x)).length,
+      upAudited: Cup.audited().length, downAuditedExtra: aud.filter((x) => !honestUps.has(x)).length, chain: chainsOk([Cup, Cdown]),
+    },
+    oracle: or,
+  };
+}
+
+/** every bit of `body` flipped one at a time, each flipped frame judged by verdictOf against wantOf (told whether an earlier flip was already accepted) */
+function flipBits(body, maxBits, bytesOf, verdictOf, wantOf, or) {
+  const t = { tried: 0, rejected: 0, benign: 0 };
+  let answered = false;
+  for (let bit = 0; bit < Math.min(body.length * 8, maxBits); bit++) {
+    const b = Uint8Array.from(body);
+    b[bit >> 3] ^= 1 << (bit & 7);
+    const bytes = bytesOf(b), v = verdictOf(bytes);
+    judged(or, v.accept, wantOf(bytes, answered));
+    t.tried++;
+    if (v.accept) { t.benign++; answered = true; } else t.rejected++;
+  }
+  return t;
+}
+
+/** every bit of the wire body of one upstream receipt (flipped, then audited) and of one delivery (flipped, then verified) */
+function flipLeg(maxBits = Infinity) {
+  const [A, B, C] = links('flips'), r = stream('flips'), or = tally(), k = chainTo(A, B, C, r, r), e = k.e;
+  const up = flipBits(e.up.body, maxBits, (b) => frameDeliver(e.up.addr, b), (bytes) => C.audit(bytes), (bytes) => oracle(e.ref, bytes), or);
+  const down = flipBits(k.down.body, maxBits, (b) => frameDeliver(k.down.addr, b), (bytes) => C.verify(bytes), (bytes, answered) => oracle(k.ref, bytes, { open: !answered }), or);
+  return { flips: { receipts: 2, tried: up.tried + down.tried, rejected: up.rejected + down.rejected, benign: up.benign + down.benign, up, down }, oracle: or };
+}
+
+/** what C cannot re-run: no learn/1, another learn/1, an upstream over its cap, an upstream it never audited, a delivery over its cap, an upstream it has lost, a task it never asked */
+function cannotLeg(per = 10) {
+  const [A, B, C] = links('cannot'), [, , Cother] = links('cannot|other'), or = tally(), rows = [], learn = C.kernels[LEARN.name];
+  const cap = () => { C.node.policy.cap = 10; return () => { C.node.policy.cap = 4096; }; };
+  const cases = [
+    ['audit-no-learn', 'kernel', (e) => { delete C.kernels[LEARN.name]; const v = C.audit(e.w.bytes); C.kernels[LEARN.name] = learn; return v; }],
+    ['audit-skewed', 'kernel', (e) => { C.kernels[LEARN.name] = { ...LEARN, sha: flipHex(LEARN.sha) }; const v = C.audit(e.w.bytes); C.kernels[LEARN.name] = learn; return v; }],
+    ['audit-over-cap', 'cap', (e) => { const undo = cap(), v = C.audit(e.w.bytes); undo(); return v; }],
+    ['ask-unaudited', 'upstream', (e, r) => { const a = C.askOn(e.upstream.addr, paramsFor(r)); return { accept: a.ok, stage: a.why }; }],
+    ['verify-over-cap', 'cap', (e, r) => { C.audit(e.w.bytes); const t = edgeTwo(B, C, e, r), undo = cap(), v = C.verify(t.wb.bytes); undo(); return v; }],
+    ['verify-lost-upstream', 'kernel', (e, r) => { C.audit(e.w.bytes); const t = edgeTwo(B, C, e, r), lost = C.ups[e.upstream.addr]; delete C.ups[e.upstream.addr]; const v = C.verify(t.wb.bytes); C.ups[e.upstream.addr] = lost; return v; }],
+    ['unasked', 'bound', (e, r) => { Cother.audit(e.w.bytes); const t = edgeTwo(B, Cother, e, r); return C.verify(t.wb.bytes); }],
+  ];
+  let total = 0, accepted = 0;
+  for (const [id, expect, attempt] of cases) {
+    const r = stream(`cannot|${id}`), row = { id, expect, n: per, rejected: 0, atStage: 0, accepted: 0 };
+    for (let i = 0; i < per; i++) {
+      const v = attempt(edgeOne(A, B, r), r);
+      judged(or, v.accept, false);
+      total++;
+      if (v.accept) { accepted++; row.accepted++; } else { row.rejected++; if (v.stage === expect) row.atStage++; }
+    }
+    rows.push(row);
+  }
+  return { cannot: { classes: rows, total, accepted }, oracle: or };
+}
+
+/** an upstream made up by an A that approves everything, sealed properly and handed straight to C by a B that never re-ran it */
+function liarLeg(count = 20) {
+  const [, B, C] = links('liar'), r = stream('liar'), q = stream('liar|lies');
+  let accepted = 0, atStage = 0;
+  for (let i = 0; i < count; i++) {
+    const a = B.ask(paramsFor(r)).ask, real = LEARN.run(a);
+    const lie = { ...real.result, testCorrect: a.n, chain: hex(sha256(ascii(`lie${q()}`))), modelCommit: hex(sha256(ascii(`lie${q()}`))) };
+    const v = C.audit(reframe({ ask: a, inputCommit: real.inputCommit, result: lie, v: RECEIPT_V }));
+    if (v.accept) accepted++; else if (v.stage === 'rerun') atStage++;
+  }
+  return { liar: { n: count, accepted, atStage, upstreamsKept: C.audited().length } };
+}
+
+// single edits to C's ledger: its entries carry an address where the journal's carry a nonce
+const LEDGER_EDITS = [(j, at) => { j[at].addr = flipHex(j[at].addr); }, ...EDITS.slice(1)];
+function ledgerEdits(ledger, count = 20) {
+  const r = stream('edits|ledger');
+  let detected = 0;
+  for (let i = 0; i < count; i++) {
+    const j = copy(ledger);
+    LEDGER_EDITS[i % LEDGER_EDITS.length](j, draw(r, 1, j.length - 2));
+    if (!chainOk(j)) detected++;
+  }
+  return { tried: count, detected };
+}
+
+function makeChainRun({ honest = 100, per = 20, maxBits = Infinity, cannot = 10, liars = 20, edits = 20, classes = CLASSES } = {}) {
+  const h = honestLeg(honest), f = forgedLeg(per, classes), fl = flipLeg(maxBits), c = cannotLeg(cannot), l = liarLeg(liars);
+  const legs = [h.oracle, f.oracle, fl.oracle, c.oracle], j = editLeg(h.journal, edits), g = ledgerEdits(h.ledger, edits);
+  return {
+    v: 'node-weld-chain-run/1', seed: SEED2,
+    honest: h.honest, forged: f.forged, flips: fl.flips, cannot: c.cannot, liar: l.liar,
+    oracle: { cases: legs.reduce((s, x) => s + x.cases, 0), agree: legs.reduce((s, x) => s + x.agree, 0) },
+    memory: { ...h.memoryHonest, forgedInMemory: f.memoryForged.forgedInMemory, forgedExtra: f.memoryForged.extra, upAudited: f.memoryForged.upAudited, downAuditedExtra: f.memoryForged.downAuditedExtra, forgedChain: f.memoryForged.chain, edits: { tried: j.tried + g.tried, detected: j.detected + g.detected } },
+  };
+}
+return { SEED2, NOTE_A, NOTE_B, stream, chainsOk, refineReference, refineContext, edgeOne, chainTo, UP, DOWN, CLASSES, honestLeg, forgedLeg, flipBits, flipLeg, cannotLeg, liarLeg, LEDGER_EDITS, ledgerEdits, makeChainRun };
+})();
+
+// src/chainclaims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const CHAINCLAIMS = (() => {
+// chainclaims.mjs — the second edge's claims (A to B to C), each a verdict worked out from the recorded chain run
+// (data/chain.json) and nothing else. The bars are the ones in CLAIMS2.md, written before the run and frozen by SEAL2.json.
+// A claim with no run behind it, or whose leg has not been made, is PENDING (pass: null): never passed, never failed, by
+// default. A run smaller than the registered battery cannot pass: the sizes below are the registered ones.
+//
+//   CLAIMS             the claims, each with its bar in words and the test that rules on a run
+//   verdicts(run)      → [{ id, name, bar, pass, result }]
+//   receipts(run)      → the page's receipts: [{ was, now, label }], or [] while nothing is measured
+// Pure and total: it never throws, whatever it is given.
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const list = (x) => (Array.isArray(x) ? x : []);
+
+const REG = Object.freeze({ honest: 100, per: 20, up: 9, down: 15, classes: 24, flipReceipts: 2, cannotClasses: 7, cannotPer: 10, liars: 20, edits: 40, procHonest: 4, procForged: 13, procVerdicts: 29 });
+const PENDING_WIRE = { pass: null, result: 'the three-process leg has not been made' };
+const caught = (sec, count, per) => { const c = list(get(sec, 'classes')); return c.length === count && c.every((x) => get(x, 'n') === per && get(x, 'rejected') === per && get(x, 'accepted') === 0 && get(x, 'atStage') === per); };
+const forgedClass = (run, where, id) => list(get(get(run, 'forged'), 'classes')).find((c) => get(c, 'where') === where && get(c, 'id') === id);
+const atStage = (run, where, id, stage) => { const c = forgedClass(run, where, id); return !!c && get(c, 'expect') === stage && get(c, 'atStage') === REG.per; };
+const count = (run, where) => list(get(get(run, 'forged'), 'classes')).filter((c) => get(c, 'where') === where).length;
+
+const CLAIMS = [
+  { id: 'C1', name: 'It accepts what re-runs, end to end', bar: 'all 100 honest chains: B accepts A by its own re-run, C accepts A\'s receipt by its own re-run, and C accepts B\'s delivery by its own re-run; the address C worked out for B\'s delivery is the one B shipped and the one an independent reference works out',
+    test: (run) => { const h = get(run, 'honest'); return { pass: get(h, 'n') === REG.honest && get(h, 'take') === REG.honest && get(h, 'audited') === REG.honest && get(h, 'accepted') === REG.honest && get(h, 'rederived') === REG.honest, result: `${get(h, 'accepted')} of ${get(h, 'n')} chains accepted by C (B accepted ${get(h, 'take')} upstreams, C re-ran ${get(h, 'audited')}); ${get(h, 'rederived')} addresses re-derived` }; } },
+  { id: 'C2', name: 'It accepts if and only if the bytes are identical, at both stages', bar: 'on every case C\'s verdict, at the audit and at the delivery, equals an independent oracle\'s: accept exactly when the bytes are the honest bytes, for an ask C made, that C can re-run',
+    test: (run) => {
+      const o = get(run, 'oracle'), want = 2 * get(get(run, 'honest'), 'n') + get(get(run, 'forged'), 'total') + get(get(run, 'flips'), 'tried') + get(get(run, 'cannot'), 'total');
+      return { pass: get(o, 'cases') === want && get(o, 'cases') > 0 && get(o, 'agree') === get(o, 'cases'), result: `${get(o, 'agree')} of ${get(o, 'cases')} verdicts agree with the oracle` };
+    } },
+  { id: 'C3', name: 'It rejects every forgery, at the stage that should catch it', bar: 'none of the 480 forged receipts accepted (9 classes against the upstream, 15 against B\'s delivery); each of the 24 classes rejected at its named stage in all 20 cases; every bit flip of either body rejected unless the decoded receipt is byte-identical (counted)',
+    test: (run) => {
+      const f = get(run, 'forged'), fl = get(run, 'flips'), tried = get(fl, 'tried');
+      const ok = get(f, 'total') === REG.classes * REG.per && get(f, 'accepted') === 0 && caught(f, REG.classes, REG.per) && count(run, 'up') === REG.up && count(run, 'down') === REG.down && get(fl, 'receipts') === REG.flipReceipts && tried > 0 && get(fl, 'rejected') + get(fl, 'benign') === tried;
+      return { pass: ok, result: `${get(f, 'accepted')} of ${get(f, 'total')} forged accepted; ${list(get(f, 'classes')).filter((c) => get(c, 'atStage') === REG.per).length} of ${list(get(f, 'classes')).length} classes caught at the named stage; ${get(fl, 'rejected')} of ${tried} bit flips rejected, ${get(fl, 'benign')} left the receipt identical` };
+    } },
+  { id: 'C4', name: 'Only addresses and receipts cross, across both edges', bar: 'three real processes: only ask and deliver frames cross; no row, weight or private note of A or B found in any frame or in C\'s own folder, raw or decoded; the scanner finds all of them in a leaking control and in B\'s own folder, and C refuses the leak; C accepts every honest chain after A\'s and B\'s folders are gone',
+    test: (run) => {
+      const w = get(run, 'wire');
+      if (!w) return PENDING_WIRE;
+      const found = list(get(get(w, 'control'), 'found')), foundB = list(get(get(w, 'control'), 'foundB')), needles = list(get(w, 'needles')), inside = list(get(w, 'folderControl'));
+      const ok = get(w, 'honest') === REG.procHonest && get(get(w, 'frames'), 'other') === 0 && get(w, 'hits') === 0 && list(get(w, 'cHits')).length === 0 && needles.length >= 4 && needles.every((x) => found.includes(x) && foundB.includes(x)) && ['rows-text', 'weights-json', 'note'].every((x) => inside.includes(x)) && get(get(w, 'control'), 'refusedAt') === 'schema' && get(w, 'afterDelete') === REG.procHonest && get(w, 'aFolderGone') === true && get(w, 'bFolderGone') === true;
+      return { pass: ok, result: `${get(get(w, 'frames'), 'ask')} ask and ${get(get(w, 'frames'), 'deliver')} deliver frames (${get(w, 'bytes')} bytes) carried; ${get(w, 'hits')} hits in them and ${list(get(w, 'cHits')).length} in C's folder for ${needles.length} kinds of private data; the scanner found ${found.length} of ${needles.length} in the control; ${get(w, 'afterDelete')} of ${get(w, 'honest')} accepted after A's and B's folders were gone` };
+    } },
+  { id: 'C5', name: 'Zero shared trust across the chain', bar: 'a delivery or an upstream that carries its own verdict or the raw rows is refused at the schema; none of 20 chains with an upstream fabricated by an approve-everything A is accepted, each refused at C\'s own re-run of A; work done on a different valid upstream, a forged upstream or no upstream is refused at the inputs; C\'s verdicts in a fresh process equal its verdicts in the test process on every three-process case',
+    test: (run) => {
+      const w = get(run, 'wire'), l = get(run, 'liar');
+      if (!w) return PENDING_WIRE;
+      const inputs = ['swap-upstream', 'forged-upstream', 'ignore-upstream'].every((id) => atStage(run, 'down', id, 'inputs'));
+      const ok = atStage(run, 'down', 'carries-verdict', 'schema') && atStage(run, 'down', 'carries-rows', 'schema') && atStage(run, 'up', 'carries-verdict', 'schema') && inputs && get(l, 'n') === REG.liars && get(l, 'accepted') === 0 && get(l, 'atStage') === REG.liars && get(l, 'upstreamsKept') === 0 && get(w, 'verdictsTotal') === REG.procVerdicts && get(w, 'verdictsMatch') === REG.procVerdicts && get(w, 'forgedAccepted') === 0;
+      return { pass: ok, result: `verdict and raw-rows refused at schema; swap, forged and ignored upstreams refused at inputs; ${get(l, 'accepted')} of ${get(l, 'n')} fabricated upstreams accepted; ${get(w, 'verdictsMatch')} of ${get(w, 'verdictsTotal')} process verdicts match` };
+    } },
+  { id: 'C6', name: 'What C cannot re-run is rejected', bar: 'none of 70 cannot-re-run cases accepted (no learn/1, another learn/1, an upstream over C\'s cap, an upstream never audited, a delivery over C\'s cap, an upstream lost, a task C never asked), each at its named stage',
+    test: (run) => { const c = get(run, 'cannot'); return { pass: get(c, 'total') === REG.cannotClasses * REG.cannotPer && get(c, 'accepted') === 0 && caught(c, REG.cannotClasses, REG.cannotPer), result: `${get(c, 'accepted')} of ${get(c, 'total')} accepted` }; } },
+  { id: 'C7', name: 'C\'s memory holds only what C re-proved', bar: 'the addresses C\'s journal marks accepted are exactly the honest deliveries and the upstreams its ledger marks audited are exactly the honest ones, no forged address in either; both hash chains verify; each of 40 single edits (20 to each) is detected',
+    test: (run) => {
+      const m = get(run, 'memory'), e = get(m, 'edits');
+      const ok = get(m, 'accepted') === REG.honest && get(m, 'missing') === 0 && get(m, 'extra') === 0 && get(m, 'audited') === REG.honest && get(m, 'auditedMissing') === 0 && get(m, 'auditedExtra') === 0 && get(m, 'chain') === true && get(m, 'forgedInMemory') === 0 && get(m, 'forgedExtra') === 0 && get(m, 'upAudited') === 0 && get(m, 'downAuditedExtra') === 0 && get(m, 'forgedChain') === true && get(e, 'tried') === REG.edits && get(e, 'detected') === REG.edits;
+      return { pass: ok, result: `${get(m, 'accepted')} accepted and ${get(m, 'audited')} audited, ${get(m, 'missing') + get(m, 'auditedMissing')} missing, ${get(m, 'extra') + get(m, 'auditedExtra')} extra, ${get(m, 'forgedInMemory') + get(m, 'upAudited')} forged in memory; ${get(e, 'detected')} of ${get(e, 'tried')} edits detected` };
+    } },
+  { id: 'C8', name: 'Checking a chain is cheaper than doing it', bar: 'C\'s two re-runs together (A\'s work and B\'s) take at most half of the work A and B did, in kernel steps (a pre-registered risk: C cannot take B\'s word for A\'s half, so it redoes both and this was expected to fail)',
+    test: (run) => {
+      const h = get(run, 'honest'), done = get(h, 'aSteps') + get(h, 'bSteps'), redone = get(h, 'auditSteps') + get(h, 'verifySteps');
+      return { pass: Number.isInteger(done) && Number.isInteger(redone) && done > 0 && 2 * redone <= done, result: `C re-ran ${redone} kernel steps for the ${done} A and B did: ${Math.round((100 * redone) / done)}% of the work` };
+    } },
+];
+
+const whole = (run) => !!run && typeof run === 'object' && get(run, 'v') === 'node-weld-chain-run/1' && !!get(run, 'honest') && !!get(run, 'forged');
+
+function verdicts(run) {
+  return CLAIMS.map((c) => {
+    const r = whole(run) ? c.test(run) : { pass: null, result: 'the run has not been made' };
+    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass, result: r.result };
+  });
+}
+
+function receipts(run) {
+  if (!whole(run)) return [];
+  const h = get(run, 'honest'), f = get(run, 'forged'), w = get(run, 'wire');
+  const out = [
+    { was: String(get(h, 'n')), now: String(get(h, 'accepted')), label: 'honest chains sent, then accepted by C\'s own two re-runs' },
+    { was: String(get(f, 'total')), now: String(get(f, 'accepted')), label: 'forged receipts sent along the chain, then accepted' },
+  ];
+  if (w) out.push({ was: `${get(w, 'dataBytes')} B`, now: `${get(w, 'hits')}`, label: 'bytes of A\'s and B\'s rows and weights, then found on the wire' });
+  out.push({ was: '50%', now: `${Math.round((100 * (get(h, 'auditSteps') + get(h, 'verifySteps'))) / (get(h, 'aSteps') + get(h, 'bSteps')))}%`, label: 'the most C\'s two re-runs should cost of the work done (the bar), then what they cost' });
+  return out;
+}
+return { REG, CLAIMS, verdicts, receipts };
+})();
+
+// src/spot.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const M_SPOT = (() => {
+// spot.mjs — round two of W8: check a trace, do not re-run it. A does the work as a sequence of LEAVES (the training run
+// in chunks of 64 rows, one chunk per epoch, then the test rows in chunks of 64). Each leaf records the model after it
+// (by hash) and its own sums. The leaves are folded into a Merkle sum tree; the root is the receipt's `chain`, and the
+// totals it commits to are the receipt's totals. B draws k leaves from its own secret and A's root, and for each one takes
+// the model that entered the leaf, regenerates that chunk's rows from the public ask, recomputes the leaf and requires
+// it to be the very leaf the root commits to. B does the work of k leaves, not of all of them. It is a spot check, not a
+// proof: if t of the L leaves are wrong, B accepts with probability at most (1 − t/L)^k.
+//
+//   TRACE                the kernel, as a node registers it (the full honest work, for the node that does the work)
+//   traceOf(t)           A's side: the leaves, the tree, the result; and what A spent (ops)
+//   openingFor(t, tr, i) A's answer to a challenge: the sampled leaves, their predecessors and their paths
+//   spotCheck(...)       B's side: the check of an opening against a receipt, and what it cost (ops)
+//   createSpotter(...)   B: asks, runs the first nine gates of the first edge, draws, checks, remembers
+//
+// Cost is counted in ops: one for each multiply-add, one for each draw that makes a row, 64 for each SHA-256 compression.
+const { LEARN, le } = M_LEARN;
+const { ascii, openReceipt, canon, RECEIPT_V } = M_RECEIPT;
+const { parseFrame } = M_WIRE;
+const { createNode } = M_NODE;
+const { createLedger } = M_CHAIN;
+const { sha256, hex } = LIGHT_SHA;
+
+const KERNEL = 'trace/1';
+const CHUNK = 64;
+const K = 8;
+const MAX_OPEN = 1 << 18;
+const chunks = (t) => Math.ceil(t.n / CHUNK);
+const leaves = (t) => (t.epochs + 1) * chunks(t);
+const INT = 2147483647;
+const comp = (len) => Math.ceil((len + 9) / 64);
+const cat = (a, b) => { const o = new Uint8Array(a.length + b.length); o.set(a, 0); o.set(b, a.length); return o; };
+const dot = (w, x) => w.reduce((s, v, i) => s + v * x[i], 0);
+const add = (a, b) => a.map((v, i) => v + b[i]);
+const meter = () => ({ ops: 0 });
+
+/** SHA-256 of a string, counted */
+function H(m, s) { m.ops += 64 * comp(s.length); return hex(sha256(ascii(s))); }
+/** the hash a leaf's model goes by: the same as the receipt's modelCommit */
+function commitW(w, m) { const b = cat(ascii('weights|'), le(w)); m.ops += 64 * comp(b.length); return hex(sha256(b)); }
+const leafHash = (j, hw, sums, m) => H(m, `trace/1|leaf|${j}|${hw}|${sums.join(',')}`);
+const nodeHash = (sums, hl, hr, m) => H(m, `trace/1|node|${sums.join(',')}|${hl}|${hr}`);
+const inputCommitOf = (t, m) => H(m, `trace/1|inputs|${t.seed}|${t.n}|${t.dim}|${t.epochs}`);
+
+// the generator of learn.mjs, read at any position: its state after m draws is seed + m·c (mod 2^32)
+function drawAt(seed, m) {
+  const a = (seed + Math.imul(m, 0x6d2b79f5)) >>> 0;
+  let t = Math.imul(a ^ (a >>> 15), 1 | a);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return (t ^ (t >>> 14)) >>> 0;
+}
+const pick = (seed, m, lo, hi) => lo + (drawAt(seed, m) % (hi - lo + 1));
+function ruleOf(t, m) { m.ops += t.dim; return Array.from({ length: t.dim }, (_, p) => pick(t.seed, p + 1, -8, 8)); }
+/** row `idx` of the task (the n training rows, then the n test rows), exactly as learn.mjs's rows() makes it */
+function rowAt(t, rule, idx, m) {
+  const base = t.dim + idx * (t.dim + 1);
+  const x = Array.from({ length: t.dim }, (_, p) => pick(t.seed, base + 1 + p, -16, 16));
+  m.ops += (t.dim + 1) + t.dim;
+  return { x, y: dot(rule, x) + pick(t.seed, base + t.dim + 1, -8, 8) >= 0 ? 1 : -1 };
+}
+
+/** one leaf: the model that entered it → the model that leaves it and its sums [steps, test hits, mistakes in epoch 0, 1, …] */
+function runLeaf(t, rule, j, win, m) {
+  const train = j < t.epochs * chunks(t), c = train ? j % chunks(t) : j - t.epochs * chunks(t), w = win.slice(), sums = new Array(t.epochs + 2).fill(0);
+  for (let i = c * CHUNK; i < Math.min(t.n, (c + 1) * CHUNK); i++) {
+    const r = rowAt(t, rule, (train ? 0 : t.n) + i, m), s = dot(w, r.x);
+    m.ops += t.dim;
+    if (!train) { if ((s >= 0 ? 1 : -1) === r.y) sums[1]++; continue; }
+    sums[0] += t.dim;
+    if (r.y * s <= 0) { sums[0] += t.dim; sums[2 + Math.floor(j / chunks(t))]++; m.ops += t.dim; for (let p = 0; p < t.dim; p++) w[p] += r.y * r.x[p]; }
+  }
+  return { w, sums };
+}
+
+/** the tree over leaf records [{ hw, sums }]: levels from the leaves up; an odd node at the end of a level is carried up as it is */
+function buildTree(recs, m) {
+  let level = recs.map((r, j) => ({ h: leafHash(j, r.hw, r.sums, m), sums: r.sums }));
+  const levels = [level];
+  while (level.length > 1) {
+    const next = [];
+    for (let i = 0; i < level.length; i += 2) {
+      if (i + 1 === level.length) { next.push(level[i]); continue; }
+      const sums = add(level[i].sums, level[i + 1].sums);
+      next.push({ h: nodeHash(sums, level[i].h, level[i + 1].h, m), sums });
+    }
+    levels.push(next);
+    level = next;
+  }
+  return levels;
+}
+/** the siblings that lead from leaf j to the root: [hash, sums] pairs, bottom first */
+function pathOf(levels, j) {
+  const out = [];
+  levels.slice(0, -1).forEach((level, i) => { const s = level[(j >> i) ^ 1]; if (s) out.push([s.h, s.sums]); });
+  return out;
+}
+/** from leaf j (hash and sums) up a path, in a tree of L leaves: the root { h, sums }, or null when the path is not the right length */
+function climb(L, j, leaf, path, m) {
+  let at = leaf, size = L, idx = j, used = 0;
+  while (size > 1) {
+    if ((idx ^ 1) < size) {
+      const s = path[used++];
+      if (!s) return null;
+      const sums = add(at.sums, s[1]);
+      at = { h: (idx & 1) === 0 ? nodeHash(sums, at.h, s[0], m) : nodeHash(sums, s[0], at.h, m), sums };
+    }
+    idx >>= 1; size = Math.ceil(size / 2);
+  }
+  return used === path.length ? at : null;
+}
+
+/** A's side: the honest trace of a task */
+function traceOf(t, m = meter()) {
+  const rule = ruleOf(t, m), recs = [];
+  let w = new Array(t.dim).fill(0);
+  for (let j = 0; j < leaves(t); j++) { const o = runLeaf(t, rule, j, w, m); w = o.w; recs.push({ w, hw: commitW(w, m), sums: o.sums }); }
+  return seal2(t, recs, m);
+}
+/** the receipt's result, the tree and the records of a set of leaf records (honest or not), with what building them cost */
+function seal2(t, recs, m = meter()) {
+  const levels = buildTree(recs, m), top = levels[levels.length - 1][0], pin = recs[t.epochs * chunks(t) - 1];
+  const result = { chain: top.h, modelCommit: pin.hw, steps: top.sums[0], testCorrect: top.sums[1], testN: t.n, trainErrors: top.sums.slice(2) };
+  return { recs, levels, result, inputCommit: inputCommitOf(t, m), w: pin.w, ops: m.ops };
+}
+const receiptOf = (ask, tr) => ({ ask, inputCommit: tr.inputCommit, result: tr.result, v: RECEIPT_V });
+/** what a plain re-run of the work costs: the same leaves, no hashing (the cost of round one's check, in round two's ops) */
+function plainOps(t) {
+  const m = meter(), rule = ruleOf(t, m);
+  Array.from({ length: leaves(t) }).reduce((w, _, j) => runLeaf(t, rule, j, w, m).w, new Array(t.dim).fill(0));
+  return m.ops;
+}
+
+/** A's answer to a challenge: the pinned leaf, and for each sampled leaf j its predecessor, the model entering it, and both paths */
+function openingFor(t, tr, idxs) {
+  const part = (j) => ({ hw: tr.recs[j].hw, sums: tr.recs[j].sums, path: pathOf(tr.levels, j) });
+  return { pin: part(t.epochs * chunks(t) - 1), checks: idxs.map((j) => ({ j, win: j === 0 ? new Array(t.dim).fill(0) : tr.recs[j - 1].w, prev: j === 0 ? null : part(j - 1), path: pathOf(tr.levels, j) })) };
+}
+
+// ---- B's side
+const isInt = (v, lo = 0, hi = INT) => Number.isInteger(v) && v >= lo && v <= hi;
+const isHex = (s) => typeof s === 'string' && /^[0-9a-f]{64}$/.test(s);
+const isSums = (s, t) => Array.isArray(s) && s.length === t.epochs + 2 && s.every((v) => isInt(v));
+const isPath = (p, t) => Array.isArray(p) && p.length <= 40 && p.every((e) => Array.isArray(e) && e.length === 2 && isHex(e[0]) && isSums(e[1], t));
+const isPart = (o, t) => !!o && typeof o === 'object' && isHex(o.hw) && isSums(o.sums, t) && isPath(o.path, t);
+const sameList = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+/** null when the opening is exactly an opening for these leaves of this task; otherwise why not */
+function badOpening(o, t, idxs) {
+  if (!o || typeof o !== 'object' || !isPart(o.pin, t) || !Array.isArray(o.checks) || o.checks.length !== idxs.length) return 'shape';
+  for (const [i, c] of o.checks.entries()) {
+    if (!c || typeof c !== 'object' || c.j !== idxs[i] || !Array.isArray(c.win) || c.win.length !== t.dim || !c.win.every((v) => isInt(v, -INT)) || !isPath(c.path, t)) return 'shape';
+    if (c.j === 0 ? c.prev !== null : !isPart(c.prev, t)) return 'shape';
+  }
+  return null;
+}
+
+/** B draws k distinct leaves of L from its own secret and A's root: A has committed before it can know them */
+function pickLeaves(L, k, secret, root, m) {
+  if (k >= L) return Array.from({ length: L }, (_, i) => i);
+  const got = [];
+  for (let i = 0; got.length < k; i++) { const x = parseInt(H(m, `${secret}|${root}|${i}`).slice(0, 8), 16) % L; if (!got.includes(x)) got.push(x); }
+  return got.sort((a, b) => a - b);
+}
+
+/** the check: { ok:true, revealed } or { ok:false, why }. `m` is B's meter; every hash and every row B makes is counted on it */
+function spotCheck(r, idxs, o, m) {
+  const t = r.ask, L = leaves(t), E = t.epochs, pj = E * chunks(t) - 1, want = [r.result.steps, r.result.testCorrect, ...r.result.trainErrors];
+  const bad = badOpening(o, t, idxs);
+  if (bad) return { ok: false, why: bad };
+  const reach = (j, hw, sums, path) => {
+    const top = climb(L, j, { h: leafHash(j, hw, sums, m), sums }, path, m);
+    return top !== null && top.h === r.result.chain && sameList(top.sums, want);
+  };
+  if (o.pin.hw !== r.result.modelCommit || !reach(pj, o.pin.hw, o.pin.sums, o.pin.path)) return { ok: false, why: 'the model commitment is not the last training leaf of the tree' };
+  const rule = ruleOf(t, m);
+  for (const c of o.checks) {
+    if (c.j > 0 && (commitW(c.win, m) !== c.prev.hw || !reach(c.j - 1, c.prev.hw, c.prev.sums, c.prev.path))) return { ok: false, why: `leaf ${c.j}: the model entering it is not the one the tree commits to` };
+    const out = runLeaf(t, rule, c.j, c.win, m), hw = commitW(out.w, m);
+    if (!reach(c.j, hw, out.sums, c.path)) return { ok: false, why: `leaf ${c.j}: B's own computation of it is not the leaf the root commits to` };
+  }
+  return { ok: true, revealed: o.checks.filter((c) => c.j > 0).length };
+}
+
+// ---- the frames of the spot check: B's challenge and A's opening (the ask and the delivery are wire.mjs's)
+const MAGIC = Uint8Array.of(0x4e, 0x57, 0x52, 0x31);
+const FRAME = Object.freeze({ challenge: 3, opening: 4 });
+function frame(kind, addr, text) { const t = ascii(text), o = new Uint8Array(5 + 68 + t.length); o.set(MAGIC, 0); o[4] = kind; o.set(ascii(addr), 5); o.set(t, 73); return o; }
+const frameChallenge = (addr, idxs) => frame(FRAME.challenge, addr, JSON.stringify(idxs));
+const frameOpening = (addr, o) => frame(FRAME.opening, addr, JSON.stringify(o));
+const text = (b) => Array.from({ length: Math.ceil(b.length / 8192) }, (_, i) => String.fromCharCode(...b.subarray(i * 8192, (i + 1) * 8192))).join('');
+/** { ok, kind, addr, value } or { ok:false, why }: total; never throws */
+function parseSpot(b) {
+  if (!(b instanceof Uint8Array) || b.length < 74 || b.length > MAX_OPEN) return { ok: false, why: 'size' };
+  if (MAGIC.some((v, i) => b[i] !== v)) return { ok: false, why: 'magic' };
+  const kind = b[4] === FRAME.challenge ? 'challenge' : b[4] === FRAME.opening ? 'opening' : null;
+  if (!kind) return { ok: false, why: 'kind' };
+  const addr = text(b.subarray(5, 73));
+  let value;
+  try { value = JSON.parse(text(b.subarray(73))); } catch { return { ok: false, why: 'not json' }; }
+  return { ok: true, kind, addr, value };
+}
+
+/** A's work as a node's kernel: the full honest computation (what node.work runs twice and seals) */
+function run(t) {
+  const tr = traceOf(t);
+  return { result: tr.result, inputCommit: tr.inputCommit, held: { rows: LEARN.run(t).held.rows, model: tr.w } };
+}
+const FIXED = [{ seed: 1, n: 8, dim: 2, epochs: 2 }, { seed: 7, n: 70, dim: 3, epochs: 2 }, { seed: 2147483647, n: 130, dim: 4, epochs: 1 }];
+const fingerprint = () => hex(sha256(ascii(FIXED.map((t) => { const o = run(t); return JSON.stringify(o.result) + o.inputCommit; }).join('\n'))));
+const TRACE = Object.freeze({ name: KERNEL, sha: fingerprint(), run, cost: LEARN.cost, wellFormed: LEARN.wellFormed });
+
+/** B: asks for trace/1 work, runs the first nine gates of the first edge on the delivery, then the spot check in place of the re-run */
+function createSpotter({ name = 'B', seedText = name, k = K, cap = 1 << 20 } = {}) {
+  const node = createNode({ name, seedText, cap, kernels: { [TRACE.name]: TRACE } }), ledger = createLedger();
+  const asked = (nonce) => node.journal().find((e) => e.kind === 'ask' && e.nonce === nonce);
+  const answered = (nonce) => ledger.entries().some((e) => e.kind === 'accept' && e.nonce === nonce);
+  const ask = (p) => node.ask({ ...p, kernel: TRACE.name });
+
+  /** bytes: A's delivery; provide(challengeBytes) → A's opening bytes; tap(from, bytes) sees every frame */
+  function check(bytes, provide, tap = () => {}) {
+    const m = meter(), no = (stage, why, nonce = '', addr = '') => { ledger.append('reject', { stage, nonce, addr }); return { accept: false, stage, why, ops: m.ops }; };
+    const f = parseFrame(bytes);
+    if (!f.ok || f.kind !== 'deliver') return no('wire', f.ok ? 'not a delivery' : f.why);
+    const o = openReceipt(f.addr, f.body);
+    if (!o.ok) return no(o.stage, o.why, '', f.addr);
+    const r = o.receipt, n = r.ask.nonce, mine = asked(n);
+    if (!mine) return no('bound', 'B never asked this', n, f.addr);
+    if (answered(n)) return no('replay', 'this ask is already answered', n, f.addr);
+    if (canon(r.ask) !== canon(mine.ask)) return no('bound', 'not the ask B made', n, f.addr);
+    if (TRACE.cost(r.ask) > node.policy.cap) return no('cap', 'over B\'s own cap', n, f.addr);
+    if (r.inputCommit !== inputCommitOf(r.ask, m)) return no('inputs', 'not the inputs B derived', n, f.addr);
+    const idxs = pickLeaves(leaves(r.ask), k, hex(sha256(ascii(`${seedText}|challenge|${n}`))), r.result.chain, m), cf = frameChallenge(f.addr, idxs);
+    tap('B>A', cf);
+    const ob = provide(cf), p = parseSpot(ob);
+    tap('A>B', ob);
+    if (!p.ok || p.kind !== 'opening' || p.addr !== f.addr) return no('spot', 'the opening is not an opening for this receipt', n, f.addr);
+    const v = spotCheck(r, idxs, p.value, m);
+    if (!v.ok) return no('spot', v.why, n, f.addr);
+    ledger.append('accept', { nonce: n, addr: f.addr, ops: m.ops });
+    return { accept: true, addr: f.addr, ops: m.ops, revealed: v.revealed, idxs };
+  }
+  return { name, node, ledger, ask, check, accepted: () => ledger.entries().filter((e) => e.kind === 'accept').map((e) => e.addr) };
+}
+return { KERNEL, CHUNK, K, MAX_OPEN, chunks, leaves, meter, commitW, leafHash, nodeHash, inputCommitOf, drawAt, ruleOf, rowAt, runLeaf, buildTree, pathOf, climb, traceOf, seal2, receiptOf, plainOps, openingFor, badOpening, pickLeaves, spotCheck, FRAME, frameChallenge, frameOpening, parseSpot, run, fingerprint, TRACE, createSpotter };
+})();
+
+// src/spotrun.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const M_SPOTRUN = (() => {
+// spotrun.mjs — the sealed spot-check run (round two of W8), in one process with every frame kept. Legs: the honest asks
+// (cost and completeness), the sixteen forgery classes of the first edge on spot-check receipts, three kinds of forged
+// trace at three sizes, a single wrong leaf, work too small to pay, and what the wire carried. Everything is
+// deterministic from SEED3, so the run can be made again from nothing and must come out as the same bytes.
+const { LEARN, rng, draw, rows, le } = M_LEARN;
+const { canon, seal, address, BIG } = M_RECEIPT;
+const { frameDeliver, parseFrame, makeTap, needlesFor, scan, view } = M_WIRE;
+const { createNode } = M_NODE;
+const { seedOf, flipHex, copy, oracle, FORGERIES } = M_RUN;
+const { TRACE, createSpotter, traceOf, seal2, receiptOf, openingFor, frameOpening, parseSpot, plainOps, leaves, chunks, commitW, ruleOf, runLeaf, meter, K } = M_SPOT;
+const { sha256, hex } = LIGHT_SHA;
+const { ascii } = M_RECEIPT;
+
+const SEED3 = 'node-weld/spot/1';
+const stream = (text) => rng(seedOf(`${SEED3}|${text}`));
+const SIZES = Object.freeze({ big: { n: [384, 512], dim: [12, 16], epochs: [8, 12] }, tamper: { n: 256, dim: 8, epochs: 6 }, forged: { n: 128, dim: 6, epochs: 3 }, small: { n: 64, dim: 4, epochs: 2 }, wire: { n: [256, 384], dim: [8, 12], epochs: [4, 6] } });
+const paramsOf = (r, s) => ({ seed: draw(r, 0, BIG), n: Array.isArray(s.n) ? draw(r, ...s.n) : s.n, dim: Array.isArray(s.dim) ? draw(r, ...s.dim) : s.dim, epochs: Array.isArray(s.epochs) ? draw(r, ...s.epochs) : s.epochs });
+const tally = () => ({ cases: 0, agree: 0 });
+const judged = (t, got, want) => { t.cases++; if (got === want) t.agree++; };
+const reframe = (obj, addr) => { const s = seal(obj); return frameDeliver(addr ?? s.addr, s.body); };
+
+/** what an honest A's spot-check delivery for this ask carries, byte for byte */
+function reference(ask) { const rc = receiptOf(ask, traceOf(ask)); return { addr: address(rc), text: canon(rc) }; }
+/** an honest delivery, done; the pieces a forger starts from. `tr` is A's trace and keeps A's side of the opening */
+function contextOf(ask, bytes) {
+  const f = parseFrame(bytes), tr = traceOf(ask), rc = receiptOf(ask, tr);
+  return { ask, bytes, addr: f.addr, body: f.body, r: () => copy(rc), held: { rows: rows(ask), model: tr.w }, tr };
+}
+/** A's answer to B's challenge, from this trace, whatever address the receipt now carries */
+const provideFrom = (ask, tr) => (cf) => { const p = parseSpot(cf); return frameOpening(p.addr, openingFor(ask, tr, p.value)); };
+
+/** a node that does the work and can answer for it: work(askBytes) seals, provide(challenge) opens */
+function createProver(name, seedText, note = '') {
+  const node = createNode({ name, seedText, note, cap: 1 << 20, kernels: { [TRACE.name]: TRACE } }), traces = new Map();
+  return {
+    node, traces,
+    work(bytes) {
+      const w = node.work(bytes);
+      if (w.ok) { const a = JSON.parse(parseFrame(bytes).text); traces.set(w.addr, { ask: a, tr: traceOf(a) }); }
+      return w;
+    },
+    provide(cf) { const p = parseSpot(cf), h = p.ok ? traces.get(p.addr) : undefined; return h ? frameOpening(p.addr, openingFor(h.ask, h.tr, p.value)) : new Uint8Array(0); },
+  };
+}
+
+/** two results are the same work when they agree in everything but the chain field (the tree's root is not learn/1's epoch chain) */
+const sameWork = (a, b) => canon({ ...a, chain: '' }) === canon({ ...b, chain: '' });
+/** the honest battery: A works, B spot-checks; cost in ops, and the same result as learn/1's */
+function honestLeg(count = 100, size = SIZES.big, tag = 'honest') {
+  const A = createProver('A', `${SEED3}|A|${tag}`), B = createSpotter({ seedText: `${SEED3}|B|${tag}` }), r = stream(tag), addrs = [], or = tally();
+  let accepted = 0, same = 0, checkOps = 0, doOps = 0, aOps = 0, maxPermille = 0, minPermille = Infinity, revealed = 0;
+  for (let i = 0; i < count; i++) {
+    const a = B.ask(paramsOf(r, size)), w = A.work(a.bytes), v = B.check(w.bytes, A.provide), pl = plainOps(a.ask), lr = LEARN.run(a.ask).result, tr = A.traces.get(w.addr).tr;
+    judged(or, v.accept, oracle(reference(a.ask), w.bytes));
+    addrs.push(w.addr);
+    if (v.accept) { accepted++; checkOps += v.ops; revealed += v.revealed; }
+    doOps += pl; aOps += tr.ops;
+    const permille = Math.round((1000 * v.ops) / pl);
+    maxPermille = Math.max(maxPermille, permille); minPermille = Math.min(minPermille, permille);
+    if (sameWork(tr.result, lr)) same++;
+  }
+  return { honest: { n: count, accepted, sameAsLearn: same, checkOps, doOps, aOps, maxPermille, minPermille: count ? minPermille : 0, revealed, k: K, digest: hex(sha256(ascii(addrs.join('')))), first: addrs.slice(0, 3) }, oracle: or };
+}
+
+// the stage each of the first edge's forgery classes is caught at, once the re-run is a spot check
+const SPOT_STAGES = Object.freeze({ 'edit-resealed': 'spot', 'edit-stale-address': 'address', 'unasked-task': 'bound', 'swap-relabelled': 'inputs', 'stale-nonce-rewritten': 'bound', 'replay-twice': 'replay', 'wrong-address': 'address', 'wrong-kernel': 'bound', 'wrong-model': 'spot', 'wrong-inputs': 'inputs', 'wrong-chain': 'spot', 'assertion-only': 'schema', 'carries-verdict': 'schema', 'carries-rows': 'schema', 'empty-body': 'light', 'truncated-frame': 'wire' });
+
+/** the sixteen classes, `per` cases each, against one B that spot-checks */
+function forgedLeg(per = 20, classes = FORGERIES) {
+  const A = createProver('A', `${SEED3}|A|forged`), B = createSpotter({ seedText: `${SEED3}|B|forged` }), C = createSpotter({ seedText: `${SEED3}|C|forged` }), or = tally(), rows_ = [];
+  const delivered = (asker, p) => { const a = asker.ask(p), w = A.work(a.bytes); return contextOf(a.ask, w.bytes); };
+  let accepted = 0, total = 0;
+  for (const cls of classes) {
+    const r = stream(`forged|${cls.id}`), row = { id: cls.id, expect: SPOT_STAGES[cls.id], n: per, rejected: 0, atStage: 0, accepted: 0 };
+    for (let i = 0; i < per; i++) {
+      const p = paramsOf(r, SIZES.forged), c = delivered(B, p);
+      if (cls.needs === 'other') c.other = delivered(B, { ...p, seed: p.seed ^ 1 });
+      if (cls.needs === 'stranger') c.stranger = delivered(C, paramsOf(r, SIZES.forged));
+      if (cls.first) B.check(c.bytes, provideFrom(c.ask, c.tr));
+      const bytes = cls.make(c, i), v = B.check(bytes, provideFrom(c.ask, c.tr));
+      judged(or, v.accept, oracle(reference(c.ask), bytes, { open: cls.open ?? true }));
+      total++;
+      if (v.accept) { accepted++; row.accepted++; } else { row.rejected++; if (v.stage === row.expect) row.atStage++; }
+    }
+    rows_.push(row);
+  }
+  return { forged: { classes: rows_, total, accepted }, oracle: or };
+}
+
+// ---- forged traces: leaf records [{ w, hw, sums }] changed in the leaves of S
+const TAMPER = ['diverge', 'inflate', 'splice'];
+function sample(r, L, t) {
+  const pool = Array.from({ length: L }, (_, i) => i), out = [];
+  for (let i = 0; i < t; i++) { const at = draw(r, i, L - 1); [pool[i], pool[at]] = [pool[at], pool[i]]; out.push(pool[i]); }
+  return new Set(out);
+}
+function forgedRecs(kind, t, base, other, S) {
+  if (kind === 'inflate') return base.recs.map((x, j) => (S.has(j) ? { ...x, sums: [x.sums[0] + 1, ...x.sums.slice(1)] } : x));
+  if (kind === 'splice') return base.recs.map((x, j) => (S.has(j) ? other.recs[j] : x));
+  const m = meter(), rule = ruleOf(t, m), out = [];
+  let w = new Array(t.dim).fill(0);
+  for (let j = 0; j < leaves(t); j++) {
+    const o = runLeaf(t, rule, j, w, m);
+    if (S.has(j)) o.w[0] += 1;
+    w = o.w;
+    out.push({ w, hw: commitW(w, m), sums: o.sums });
+  }
+  return out;
+}
+/** B asks, a forger who has committed to these leaf records answers: did B accept, and was it really a forgery */
+function forgeTrial(B, t, recs, honestResult) {
+  const a = B.ask(t), tr = seal2(a.ask, recs), rc = receiptOf(a.ask, tr), s = seal(rc), v = B.check(frameDeliver(s.addr, s.body), provideFrom(a.ask, tr));
+  return { accept: v.accept, forged: canon(tr.result) !== canon(honestResult) };
+}
+/** the t wrong leaves of a forged trace; a trace that goes wrong and carries on must go wrong somewhere in the training */
+function wrongLeaves(r, kind, size, t) {
+  const L = leaves(size), training = size.epochs * chunks(size);
+  let S = sample(r, L, t);
+  while (kind === 'diverge' && ![...S].some((j) => j < training)) S = sample(r, L, t);
+  return S;
+}
+/** one cell: `trials` forged traces of `kind` with t of the L leaves wrong, made on ten tasks taken in turn */
+function tamperCell(kind, t, trials, tag, size = SIZES.tamper) {
+  const B = createSpotter({ seedText: `${SEED3}|B|${tag}` }), r = stream(tag), L = leaves(size);
+  const pool = Array.from({ length: 10 }, () => { const p = paramsOf(r, size); return { p, base: traceOf(p), other: traceOf({ ...p, seed: p.seed ^ 1 }) }; });
+  let accepted = 0, forged = 0;
+  for (let i = 0; i < trials; i++) {
+    const { p, base, other } = pool[i % 10];
+    const S = wrongLeaves(r, kind, size, t);
+    const x = forgeTrial(B, p, forgedRecs(kind, p, base, other, S), base.result);
+    if (x.accept) accepted++;
+    if (x.forged) forged++;
+  }
+  return { kind, t, L, k: K, trials, accepted, forged };
+}
+function tamperLeg(trials = 300, ts = [4, 7, 14]) {
+  return { tamper: { cells: TAMPER.flatMap((kind) => ts.map((t) => tamperCell(kind, t, trials, `tamper|${kind}|${t}`))) } };
+}
+/** one wrong leaf of 28: how often is it caught */
+function oneLeafLeg(trials = 600) {
+  const c = tamperCell('inflate', 1, trials, 'oneleaf');
+  return { oneLeaf: { trials, detected: trials - c.accepted, L: c.L, k: c.k, forged: c.forged } };
+}
+/** work too small to pay: B checks every leaf, and it costs more than the re-run */
+function smallLeg(count = 20) {
+  const A = createProver('A', `${SEED3}|A|small`), B = createSpotter({ seedText: `${SEED3}|B|small` }), r = stream('small');
+  let accepted = 0, checkOps = 0, doOps = 0, L = 0;
+  for (let i = 0; i < count; i++) {
+    const a = B.ask(paramsOf(r, SIZES.small)), w = A.work(a.bytes), v = B.check(w.bytes, A.provide);
+    if (v.accept) accepted++;
+    checkOps += v.ops; doOps += plainOps(a.ask); L = leaves(a.ask);
+  }
+  return { small: { n: count, accepted, L, checkOps, doOps } };
+}
+
+/** what the wire carried: every state of the trace and every row, looked for in every frame */
+const MIN_STATE = 12;   // the shortest thing worth looking for: the same as wire.mjs's MIN_NEEDLE
+function stateNeedles(w) {
+  return [['state-json', ascii(canon(w))], ['state-bytes', le(w)], ['state-hex', ascii(hex(le(w)))]].filter(([, b]) => b.length >= MIN_STATE).map(([name, bytes]) => ({ name, bytes }));
+}
+/** a frame as the scanner reads it: a delivery with its LIGHT body opened as well, any other frame as it is */
+const hayOf = (b) => (parseFrame(b).kind === 'deliver' ? view(b) : b);
+/** the distinct model states B was shown: the one entering each sampled leaf after the first */
+const shownStates = (tr, idxs) => new Set(idxs.filter((j) => j > 0).map((j) => canon(tr.recs[j - 1].w)));
+function wireLeg(count = 20) {
+  const A = createProver('A', `${SEED3}|A|wire`), B = createSpotter({ seedText: `${SEED3}|B|wire` }), r = stream('wire');
+  let asks = 0, revealed = 0, seenRevealed = 0, missedRevealed = 0, seenUnrevealed = 0, rowHits = 0, bytes = 0, distinctMax = 0;
+  for (let i = 0; i < count; i++) {
+    const tap = makeTap(), a = B.ask(paramsOf(r, SIZES.wire)), w = A.work(a.bytes);
+    tap.push('B>A', a.bytes); tap.push('A>B', w.bytes);
+    const v = B.check(w.bytes, A.provide, (from, b) => tap.push(from, b)), tr = A.traces.get(w.addr).tr, frames = tap.frames.map((f) => f.bytes);
+    const hay = frames.map(hayOf), seenIn = (needles) => hay.some((h) => scan(h, needles).length > 0), shown = shownStates(tr, v.idxs);
+    for (const j of new Set(tr.recs.map((x) => canon(x.w)))) {
+      const state = JSON.parse(j), hit = seenIn(stateNeedles(state));
+      if (shown.has(j)) { if (hit) seenRevealed++; else missedRevealed++; } else if (hit) seenUnrevealed++;
+    }
+    rowHits += seenIn(needlesFor({ rows: rows(a.ask), model: [] }, '').filter((n) => n.name.startsWith('rows'))) ? 1 : 0;
+    asks++; revealed += shown.size; distinctMax = Math.max(distinctMax, shown.size); bytes += frames.reduce((s, f) => s + f.length, 0);
+  }
+  return { wire: { asks, k: K, revealed, distinctMax, seenRevealed, missedRevealed, seenUnrevealed, rowHits, bytes } };
+}
+
+function makeSpotRun({ honest = 100, per = 20, trials = 300, one = 600, small = 20, wire = 20, classes = FORGERIES, ts = [4, 7, 14], size = SIZES.big } = {}) {
+  const h = honestLeg(honest, size), f = forgedLeg(per, classes), t = tamperLeg(trials, ts), o = oneLeafLeg(one), s = smallLeg(small), w = wireLeg(wire);
+  return {
+    v: 'node-weld-spot-run/1', seed: SEED3,
+    honest: h.honest, forged: f.forged, ...t, ...o, ...s, ...w,
+    oracle: { cases: h.oracle.cases + f.oracle.cases, agree: h.oracle.agree + f.oracle.agree },
+  };
+}
+return { SEED3, stream, SIZES, paramsOf, reference, contextOf, provideFrom, createProver, sameWork, honestLeg, SPOT_STAGES, forgedLeg, TAMPER, sample, forgedRecs, forgeTrial, wrongLeaves, tamperCell, tamperLeg, oneLeafLeg, smallLeg, MIN_STATE, stateNeedles, hayOf, shownStates, wireLeg, makeSpotRun };
+})();
+
+// src/spotclaims.mjs, inlined byte for byte (imports read the scopes above; export removed)
+const SPOTCLAIMS = (() => {
+// spotclaims.mjs — round two of W8: the spot check's claims, each a verdict worked out from the recorded spot run
+// (data/spot.json) and nothing else. The bars are the ones in CLAIMS3.md, written before the kernel existed and frozen by
+// SEAL3.json. A claim with no run behind it is PENDING (pass: null): never passed, never failed, by default. A run smaller
+// than the registered battery cannot pass: the sizes below are the registered ones.
+//
+//   CLAIMS             the claims, each with its bar in words and the test that rules on a run
+//   verdicts(run)      → [{ id, name, bar, pass, result }]
+//   receipts(run)      → the page's receipts: [{ was, now, label }], or [] while nothing is measured
+// Pure and total: it never throws, whatever it is given.
+const get = (o, k) => { try { return o == null ? undefined : o[k]; } catch { return undefined; } };
+const list = (x) => (Array.isArray(x) ? x : []);
+
+const REG = Object.freeze({ honest: 100, per: 20, classes: 16, k: 8, L: 28, kinds: 3, sizes: 3, trials: 300, one: 600, small: 20, wire: 20, costPct: 40, worstPermille: 600 });
+// the stage each of the sixteen classes is written to be caught at
+const STAGES = Object.freeze({ 'edit-resealed': 'spot', 'edit-stale-address': 'address', 'unasked-task': 'bound', 'swap-relabelled': 'inputs', 'stale-nonce-rewritten': 'bound', 'replay-twice': 'replay', 'wrong-address': 'address', 'wrong-kernel': 'bound', 'wrong-model': 'spot', 'wrong-inputs': 'inputs', 'wrong-chain': 'spot', 'assertion-only': 'schema', 'carries-verdict': 'schema', 'carries-rows': 'schema', 'empty-body': 'light', 'truncated-frame': 'wire' });
+const pct = (a, b) => Math.round((100 * a) / b);
+/** the most forged traces B may accept out of `trials`, with t of the L leaves wrong and k drawn: the bound plus three standard errors */
+const allowed = (t, L, k, trials) => { const b = Math.pow(1 - t / L, k); return trials * b + 3 * Math.sqrt(trials * b * (1 - b)); };
+
+const CLAIMS = [
+  { id: 'S1', name: 'It accepts what is true', bar: 'B\'s spot check accepts all 100 honest asks, and for each the model, steps, test hits and training errors in the receipt are exactly what learn/1 gives for the same ask',
+    test: (run) => { const h = get(run, 'honest'); return { pass: get(h, 'n') === REG.honest && get(h, 'accepted') === REG.honest && get(h, 'sameAsLearn') === REG.honest && get(h, 'k') === REG.k, result: `${get(h, 'accepted')} of ${get(h, 'n')} honest asks accepted; ${get(h, 'sameAsLearn')} give learn/1's model, steps, hits and errors exactly` }; } },
+  { id: 'S2', name: 'Checking is cheaper than doing', bar: 'over the 100 honest asks B\'s spot check costs at most 40% of the re-run, in ops with every hash counted, and no single ask costs more than 60%',
+    test: (run) => {
+      const h = get(run, 'honest'), c = get(h, 'checkOps'), d = get(h, 'doOps'), worst = get(h, 'maxPermille');
+      const ok = get(h, 'n') === REG.honest && Number.isInteger(c) && Number.isInteger(d) && d > 0 && c >= 0 && 100 * c <= REG.costPct * d && Number.isInteger(worst) && worst <= REG.worstPermille;
+      return { pass: ok, result: `the check cost ${c} ops for the ${d} of a re-run: ${pct(c, d)}%; the dearest single ask ${Math.round(worst / 10)}%; A paid ${pct(get(h, 'aOps'), d)}% of a plain run to build the tree` };
+    } },
+  { id: 'S3', name: 'It is sound to its stated bound', bar: 'for each of nine cells (diverge, inflate, splice × 4, 7 and 14 wrong leaves of 28) B accepts at most (1 − t/L)^8 of the 300 forged traces, plus three standard errors; every trace is really a forgery',
+    test: (run) => {
+      const cells = list(get(get(run, 'tamper'), 'cells'));
+      const seen = new Set(cells.map((c) => `${get(c, 'kind')}|${get(c, 't')}`));
+      const ok = cells.length === REG.kinds * REG.sizes && seen.size === cells.length && cells.every((c) => get(c, 'trials') === REG.trials && get(c, 'forged') === REG.trials && get(c, 'L') === REG.L && get(c, 'k') === REG.k && Number.isInteger(get(c, 'accepted')) && get(c, 'accepted') <= Math.floor(allowed(get(c, 't'), REG.L, REG.k, REG.trials)));
+      return { pass: ok, result: cells.map((c) => `${get(c, 'kind')} ${get(c, 't')}/${get(c, 'L')}: ${get(c, 'accepted')} of ${get(c, 'trials')} accepted (at most ${Math.floor(allowed(get(c, 't'), REG.L, REG.k, REG.trials))})`).join('; ') };
+    } },
+  { id: 'S4', name: 'The sixteen forgery classes are refused, each at its stage', bar: 'none of the 320 forged receipts accepted; each of the 16 classes rejected at its named stage in all 20 cases; B\'s verdict equals an independent oracle\'s on every case',
+    test: (run) => {
+      const f = get(run, 'forged'), cls = list(get(f, 'classes')), o = get(run, 'oracle');
+      const ok = get(f, 'total') === REG.classes * REG.per && get(f, 'accepted') === 0 && cls.length === REG.classes && cls.every((c) => get(c, 'n') === REG.per && get(c, 'rejected') === REG.per && get(c, 'accepted') === 0 && get(c, 'atStage') === REG.per && STAGES[get(c, 'id')] === get(c, 'expect')) && new Set(cls.map((c) => get(c, 'id'))).size === REG.classes && get(o, 'cases') === REG.honest + REG.classes * REG.per && get(o, 'agree') === get(o, 'cases');
+      return { pass: ok, result: `${get(f, 'accepted')} of ${get(f, 'total')} forged accepted; ${cls.filter((c) => get(c, 'atStage') === REG.per).length} of ${cls.length} classes caught at the named stage; ${get(o, 'agree')} of ${get(o, 'cases')} verdicts agree with the oracle` };
+    } },
+  { id: 'S5', name: 'Only the sampled checkpoints cross', bar: 'across 20 honest asks no row of A\'s and no model state of the trace is on the wire except the states entering the sampled leaves; the scanner finds those, finds nothing else, and at most 8 distinct states are shown per ask',
+    test: (run) => {
+      const w = get(run, 'wire'), shown = get(w, 'revealed');
+      const ok = get(w, 'asks') === REG.wire && get(w, 'k') === REG.k && get(w, 'rowHits') === 0 && get(w, 'seenUnrevealed') === 0 && get(w, 'missedRevealed') === 0 && Number.isInteger(shown) && shown > 0 && get(w, 'seenRevealed') === shown && get(w, 'distinctMax') <= REG.k;
+      return { pass: ok, result: `${get(w, 'seenRevealed')} states shown in ${get(w, 'asks')} asks, all of them sampled; ${get(w, 'seenUnrevealed')} other states and ${get(w, 'rowHits')} rows on the wire; at most ${get(w, 'distinctMax')} distinct states in one ask` };
+    } },
+  { id: 'S6', name: 'Where it does not pay or protect (measured, registered)', bar: 'a single wrong leaf of 28 is detected with a frequency within three standard errors of 8/28 (the bound is tight); on work too small to pay (3 leaves, all checked) the check costs more than the re-run',
+    test: (run) => {
+      const o = get(run, 'oneLeaf'), s = get(run, 'small'), p = REG.k / REG.L, want = REG.one * p, tol = 3 * Math.sqrt(REG.one * p * (1 - p)), lo = Math.ceil(want - tol), hi = Math.floor(want + tol);
+      const tight = get(o, 'trials') === REG.one && get(o, 'forged') === REG.one && get(o, 'L') === REG.L && get(o, 'k') === REG.k && Number.isInteger(get(o, 'detected')) && get(o, 'detected') >= lo && get(o, 'detected') <= hi;
+      const small = get(s, 'n') === REG.small && get(s, 'accepted') === REG.small && get(s, 'L') <= REG.k && Number.isInteger(get(s, 'checkOps')) && Number.isInteger(get(s, 'doOps')) && get(s, 'doOps') > 0 && get(s, 'checkOps') > get(s, 'doOps');
+      return { pass: tight && small, result: `one wrong leaf of ${get(o, 'L')} was caught ${get(o, 'detected')} times in ${get(o, 'trials')} (${Math.round(want)} expected, ${REG.k} in ${REG.L}); on ${get(s, 'L')}-leaf work the check cost ${get(s, 'doOps') > 0 ? pct(get(s, 'checkOps'), get(s, 'doOps')) : '?'}% of a re-run` };
+    } },
+];
+
+const whole = (run) => !!run && typeof run === 'object' && get(run, 'v') === 'node-weld-spot-run/1' && !!get(run, 'honest') && !!get(run, 'forged');
+
+function verdicts(run) {
+  return CLAIMS.map((c) => {
+    const r = whole(run) ? c.test(run) : { pass: null, result: 'the run has not been made' };
+    return { id: c.id, name: c.name, bar: c.bar, pass: r.pass, result: r.result };
+  });
+}
+
+function receipts(run) {
+  if (!whole(run)) return [];
+  const h = get(run, 'honest'), f = get(run, 'forged'), o = get(run, 'oneLeaf');
+  return [
+    { was: '100%', now: `${pct(get(h, 'checkOps'), get(h, 'doOps'))}%`, label: 'of a re-run: what round one cost, then what the spot check costs' },
+    { was: String(get(f, 'total')), now: String(get(f, 'accepted')), label: 'forged receipts sent, then accepted' },
+    { was: `${get(o, 'trials')}`, now: `${get(o, 'trials') - get(o, 'detected')}`, label: 'receipts with one wrong leaf of 28 sent, then accepted: it is a spot check' },
+  ];
+}
+return { REG, STAGES, allowed, CLAIMS, verdicts, receipts };
+})();
+
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
 // Every number it writes is worked out here from data/run.json by src/claims.mjs. With no run, it says "sealing now".
 // The weld you press is the sealed run's own code: two nodes made here, each with its own memory and data, joined only
@@ -1731,8 +2762,9 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const getJSON = async (p) => { try { const r = await fetch(p); return r.ok ? await r.json() : null; } catch { return null; } };
 const SEALING = '<span class="tag gd">sealing now</span>';
-const S = { run: null, verdicts: [], crystal: null };
+const S = { run: null, chain: null, spot: null, verdicts: [], chainVerdicts: [], spotVerdicts: [], crystal: null };
 const W = { A: null, B: null, C: null, wire: [], ask: null, sent: null, last: null };
+const K = { A: null, B: null, C: null, wire: [], last: null };   // the second edge: three links, each with its own memory and data
 
 const LABELS = {
   'edit-resealed': 'Edit the result, then recompute the address so it looks consistent',
@@ -1751,7 +2783,13 @@ const LABELS = {
   'carries-rows': 'Smuggle the raw rows and weights inside the receipt',
   'empty-body': 'Send an address with nothing behind it',
   'truncated-frame': 'Cut the message short',
+  'unknown-kernel': 'Name a program C has never heard of',
+  'swap-upstream': 'B works on a different, valid upstream',
+  'forged-upstream': 'B works on a forged upstream',
+  'ignore-upstream': 'B ignores the upstream and trains plain',
+  'splice-edge1': 'B hands C the first edge\'s receipt as its work',
 };
+const P = { A: null, B: null };   // round two: a prover and a spotter
 const salt = () => Array.from(crypto.getRandomValues(new Uint8Array(6)), (b) => b.toString(16).padStart(2, '0')).join('');
 const short = (a) => (a ? `${a.slice(0, 12)}…${a.slice(-6)}` : '');
 const bytesOf = (n) => `${n} bytes`;
@@ -1815,6 +2853,60 @@ function forge() {
   put('A', 'B', bytes); W.last = { c, bytes }; drawNodes();
   $('forgeOut').innerHTML = `${esc(LABELS[id])}<br>${pre}${v.accept ? '<span class="verdict ok">B ACCEPTED</span> This should not happen. It is a finding.' : `<span class="verdict no">B REFUSES</span> at <b>${esc(v.stage)}</b> (expected: ${esc(cls.expect)}): ${esc(v.why)}.`}<br><span class="muted">B's accepted list is unchanged by the forgery: ${W.B.accepted().length} accepted so far.</span>`;
 }
+// the second edge: A, B and C are three links in this tab. C trusts nobody: it re-runs A's receipt, asks B for work on it, re-runs that.
+function freshChain() {
+  const t = salt();
+  K.A = M_CHAIN.createLink({ name: 'A', seedText: `page|cA|${t}`, note: M_RUN.NOTE });
+  K.B = M_CHAIN.createLink({ name: 'B', seedText: `page|cB|${t}`, note: M_CHAINRUN.NOTE_B });
+  K.C = M_CHAIN.createLink({ name: 'C', seedText: `page|cC|${t}` });
+  K.wire = []; K.last = null;
+}
+const stream = () => M_LEARN.rng(crypto.getRandomValues(new Uint32Array(1))[0] >>> 1);
+const tap = (from, to, bytes) => K.wire.push({ from, to, bytes: Uint8Array.from(bytes) });
+function runChain() {
+  freshChain();
+  const k = M_CHAINRUN.chainTo(K.A, K.B, K.C, stream(), stream());
+  tap('B', 'A', k.e.a.bytes); tap('A', 'B', k.e.w.bytes); tap('B', 'C', k.e.w.bytes); tap('C', 'B', k.c.bytes); tap('B', 'C', k.wb.bytes);
+  const v = K.C.verify(k.wb.bytes);
+  K.last = k; k.v = v;
+  $('chainOut').innerHTML = `1. B asked A and re-ran its receipt: <b>${k.e.take.accept ? 'accepted' : 'REFUSED'}</b>.<br>2. B passed A's receipt to C. C took nobody's word and re-ran A itself: <b>${k.au.accept ? 'same bytes' : 'REFUSED at ' + esc(k.au.stage)}</b>.<br>3. C asked B for more work on A's result, and re-ran that too: ${v.accept ? `<span class="verdict ok">C ACCEPTS</span> <code>${esc(short(v.addr))}</code>` : `<span class="verdict no">C REFUSES</span> at <b>${esc(v.stage)}</b>`}.<br><span class="muted">${K.wire.length} frames crossed: ${K.wire.reduce((n, m) => n + m.bytes.length, 0)} bytes. A's rows and weights, and B's, stayed where they were made.</span>`;
+}
+function chainForge() {
+  const [where, id] = $('chainForgery').value.split('|'), cls = M_CHAINRUN.CLASSES.find((c) => c.where === where && c.id === id);
+  freshChain();
+  let pre = '', v, bytes;
+  if (where === 'up') { const e = M_CHAINRUN.edgeOne(K.A, K.B, stream()); bytes = cls.make(e.up, 3); v = K.C.audit(bytes); }
+  else {
+    const k = M_CHAINRUN.chainTo(K.A, K.B, K.C, stream(), stream()), c = k.down;
+    c.upBytes = k.e.w.bytes;
+    if (cls.needs === 'other') c.other = M_CHAINRUN.chainTo(K.A, K.B, K.C, stream(), stream()).down;
+    if (cls.first) { const first = K.C.verify(c.bytes); pre = `First delivery: <span class="verdict ${first.accept ? 'ok' : 'no'}">${first.accept ? 'ACCEPTED' : 'REFUSED'}</span> (it is a real receipt).<br>Second delivery of the same bytes: `; }
+    bytes = cls.make(c, 3); v = K.C.verify(bytes);
+  }
+  $('chainForgeOut').innerHTML = `${where === 'up' ? 'Sent to C as A\'s receipt' : 'Sent to C as B\'s work'}: ${esc(LABELS[id])}<br>${pre}${v.accept ? '<span class="verdict ok">C ACCEPTED</span> This should not happen. It is a finding.' : `<span class="verdict no">C REFUSES</span> at <b>${esc(v.stage)}</b> (expected: ${esc(cls.expect)}): ${esc(v.why)}.`}<br><span class="muted">C's accepted list holds ${K.C.accepted().length} and its audited list ${K.C.audited().length}.</span>`;
+}
+function chainScan() {
+  const k = K.last;
+  if (!k) { $('chainScanOut').textContent = 'Run the chain first, then press the button.'; return; }
+  const a = M_WIRE.needlesFor({ rows: M_LEARN.rows(k.e.a.ask), model: K.A.node.held[k.e.w.addr].model }, M_RUN.NOTE);
+  const b = M_WIRE.needlesFor({ rows: M_LEARN.rows({ ...k.c.ask, seed: M_CHAIN.seedFrom(k.e.upstream, k.c.ask) }), model: K.B.node.held[k.wb.addr].model }, M_CHAINRUN.NOTE_B);
+  const needles = [...a, ...b], seen = M_WIRE.audit(K.wire.map((m) => m.bytes), needles), control = M_WIRE.audit([M_RUN.leakyFrame(k.down, M_CHAINRUN.NOTE_B)], b);
+  $('chainScanOut').innerHTML = `Looked for ${needles.length} items of private data of A and B in ${K.wire.length} frames, ${seen.bytes} bytes.<br>Found on either wire: <b class="${seen.hits ? 'cross' : 'tick'}">${seen.hits}</b>.<br>Control, a frame built to leak B's: found <b>${control.hitNames.length} of ${b.length}</b>, so the scanner can see.`;
+}
+// round two: A commits to a trace, B checks 8 leaves of it. Cost in ops, the same unit for the check and for a re-run.
+const SPOTSIZE = { n: 448, dim: 14, epochs: 10 };
+function spotCheckDemo() {
+  P.A = M_SPOTRUN.createProver('A', `page|sA|${salt()}`); P.B = M_SPOT.createSpotter({ seedText: `page|sB|${salt()}` });
+  const a = P.B.ask({ seed: crypto.getRandomValues(new Uint32Array(1))[0] >>> 1, ...SPOTSIZE }), w = P.A.work(a.bytes), frames = [];
+  const v = P.B.check(w.bytes, P.A.provide, (from, b) => frames.push([from, b.length])), plain = M_SPOT.plainOps(a.ask), L = M_SPOT.leaves(a.ask);
+  $('spotOut').innerHTML = v.accept
+    ? `A did the work as ${L} leaves and committed to all of them with one root.<br>B drew <b>${v.idxs.length}</b> of them (${esc(v.idxs.join(', '))}) from its own secret, and recomputed just those.<br><span class="verdict ok">B ACCEPTS</span> for <b>${v.ops}</b> ops. A full re-run is <b>${plain}</b>: the check cost <b class="tick">${Math.round((100 * v.ops) / plain)}%</b>.<br><span class="muted">${frames.map((f) => `${f[0]} ${f[1]} bytes`).join(', ')}. B saw the model at ${v.revealed} checkpoints, and no more of it.</span>`
+    : `<span class="verdict no">B REFUSES</span> at <b>${esc(v.stage)}</b>: ${esc(v.why)}.`;
+}
+function spotForgeDemo() {
+  const trials = 30, size = M_SPOTRUN.SIZES.tamper, cell = M_SPOTRUN.tamperCell('inflate', 1, trials, `page|${salt()}`, size);
+  $('spotForgeOut').innerHTML = `A claimed more steps than it did, in <b>one</b> leaf of ${cell.L}. ${trials} times.<br>B caught it <b>${trials - cell.accepted}</b> times and let it through <b class="cross">${cell.accepted}</b>. The bound says ${cell.k} in ${cell.L}, about ${Math.round((trials * cell.k) / cell.L)} caught.<br><span class="muted">That is the price of checking less. Raise k, or fall back to the full re-run, when one wrong step matters.</span>`;
+}
 function scan() {
   if (!W.sent) { $('scanOut').textContent = 'Run the weld first (steps 1 and 2), then press the button.'; return; }
   const held = W.A.held[W.sent.addr], ask = W.ask.ask, needles = M_WIRE.needlesFor({ rows: M_LEARN.rows(ask), model: held.model }, M_RUN.NOTE);
@@ -1823,8 +2915,9 @@ function scan() {
   $('scanOut').innerHTML = `Looked for ${needles.length} kinds of private data (${esc(needles.map((n) => n.name).join(', '))}) in ${W.wire.length} frames, ${seen.bytes} bytes.<br>Found on the wire: <b class="${seen.hits ? 'cross' : 'tick'}">${seen.hits}</b>.<br>Control, a frame built to leak: found <b>${control.hitNames.length} of ${needles.length}</b>, so the scanner can see.`;
 }
 async function same() {
-  const run = S.run, mine = M_RUN.honestLeg(3).honest.first;
-  $('sameOut').innerHTML = run && run.honest ? run.honest.first.map((a, i) => `${i + 1}. recorded <code>${esc(short(a))}</code><br>   here     <code>${esc(short(mine[i]))}</code> ${a === mine[i] ? '<span class="tick">identical</span>' : '<span class="cross">DIFFERENT</span>'}`).join('<br>') : 'There is no recorded run yet.';
+  const run = S.run, mine = M_RUN.honestLeg(3).honest.first, chain = S.chain && S.chain.honest ? M_CHAINRUN.honestLeg(3).honest.first : null;
+  const line = (a, b, i) => `${i + 1}. recorded <code>${esc(short(a))}</code><br>   here     <code>${esc(short(b))}</code> ${a === b ? '<span class="tick">identical</span>' : '<span class="cross">DIFFERENT</span>'}`;
+  $('sameOut').innerHTML = run && run.honest ? run.honest.first.map((a, i) => line(a, mine[i], i)).join('<br>') + (chain ? '<br>Second edge, the work B did for C:<br>' + S.chain.honest.first.map((a, i) => line(a, chain[i], i)).join('<br>') : '') : 'There is no recorded run yet.';
 }
 
 // the buyer's own arithmetic: nothing in it is ours
@@ -1836,31 +2929,46 @@ function calc() {
   $('calcOut').innerHTML = `Checking by hand today: <b>${fmt(today)}</b> a month.<br>Re-running every result: <b>${fmt(receipts)}</b> a month.<br>${saving >= 0 ? `Difference in your favour: <b class="tick">${fmt(saving)}</b> a month.` : `Re-running costs <b class="cross">${fmt(-saving)}</b> a month more than checking by hand.`}<br><span class="muted">Re-running is cheaper than a person only while one re-run costs less than ${fmt(even)}.</span>`;
 }
 
+const statsHtml = (rc, file, what) => (rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="${file}">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">${what} ${SEALING}</div></div>`);
+const stackHtml = (verdicts) => verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}<details class="bar"><summary>the bar, fixed before the run</summary><span>${esc(v.bar)}</span></details></div></div>`).join('');
 function render() {
-  S.verdicts = CLAIMS.verdicts(S.run);
-  const rc = CLAIMS.receipts(S.run);
-  $('receipts').innerHTML = rc.length ? rc.map((r) => `<div class="stat reveal"><div class="n"><span class="was">${esc(r.was)}</span><span class="arrow">→</span><span class="now">${esc(r.now)}</span></div><div class="lab">${esc(r.label)}</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div>`).join('') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The first sealed run. ${SEALING}</div></div>`;
-  $('claimStack').innerHTML = S.verdicts.map((v) => `<div class="srow ${v.pass === false ? 'red' : v.pass === null ? 'gold' : ''}"><div class="d">${v.id}</div><div class="nm"><b>${esc(v.name)}</b><span>${esc(v.result)}</span>${v.pass === true ? '<span class="tag cy">pass</span>' : v.pass === false ? '<span class="tag rd">fail · kept</span>' : SEALING}<details class="bar"><summary>the bar, fixed before the run</summary><span>${esc(v.bar)}</span></details></div></div>`).join('');
-  const n = (p) => S.verdicts.filter((v) => v.pass === p).length;
+  S.verdicts = CLAIMS.verdicts(S.run); S.chainVerdicts = CHAINCLAIMS.verdicts(S.chain);
+  $('receipts').innerHTML = statsHtml(CLAIMS.receipts(S.run), 'data/run.json', 'The first sealed run.');
+  $('claimStack').innerHTML = stackHtml(S.verdicts);
+  $('chainReceipts').innerHTML = statsHtml(CHAINCLAIMS.receipts(S.chain), 'data/chain.json', 'The first sealed chain run.');
+  $('chainStack').innerHTML = stackHtml(S.chainVerdicts);
+  S.spotVerdicts = SPOTCLAIMS.verdicts(S.spot);
+  $('spotReceipts').innerHTML = statsHtml(SPOTCLAIMS.receipts(S.spot), 'data/spot.json', 'The first sealed spot-check run.');
+  $('spotStack').innerHTML = stackHtml(S.spotVerdicts);
+  const all = [...S.verdicts, ...S.chainVerdicts, ...S.spotVerdicts], n = (p) => all.filter((v) => v.pass === p).length, m = (p) => S.chainVerdicts.filter((v) => v.pass === p).length;
   $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
-  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (S.verdicts[i] ? (S.verdicts[i].pass === true ? 1 : S.verdicts[i].pass === false ? 3 : 2) : 0)));
+  $('spotFacet').innerHTML = S.spot ? `Sealed: ${S.spotVerdicts.filter((v) => v.pass === true).length} of ${S.spotVerdicts.length} claims passed. W8 stays red as round one.` : 'Sealing now.';
+  $('chainFacet').innerHTML = S.chain ? `Sealed: ${m(true)} of ${S.chainVerdicts.length} claims passed, ${m(false)} failed and kept.` : 'Sealing now.';
+  if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (all[i] ? (all[i].pass === true ? 1 : all[i].pass === false ? 3 : 2) : 0)));
 }
 function rejudge() {
-  const again = CLAIMS.verdicts(S.run);
+  const again = [...CLAIMS.verdicts(S.run), ...CHAINCLAIMS.verdicts(S.chain), ...SPOTCLAIMS.verdicts(S.spot)];
   $('rejudgeOut').innerHTML = S.run ? `<span class="tick">Judged again here.</span> ${again.map((v) => `${v.id} ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL' : 'pending'}`).join(', ')}` : 'There is no recorded run yet: every claim is pending.';
 }
 const ready = (async () => {
   const published = await getJSON('data/published.json');
   S.run = published && published.run ? await getJSON('data/run.json') : null;   // asked for only when it is on file
+  const chainPublished = await getJSON('data/chain-published.json');
+  S.chain = chainPublished && chainPublished.run ? await getJSON('data/chain.json') : null;
+  const spotPublished = await getJSON('data/spot-published.json');
+  S.spot = spotPublished && spotPublished.run ? await getJSON('data/spot.json') : null;
   $('forgery').innerHTML = M_RUN.FORGERIES.map((f) => `<option value="${esc(f.id)}">${esc(LABELS[f.id])}</option>`).join('');
+  $('chainForgery').innerHTML = ['up', 'down'].map((w) => `<optgroup label="${w === 'up' ? 'Against A\'s receipt, as C audits it' : 'Against B\'s work, as C verifies it'}">${M_CHAINRUN.CLASSES.filter((c) => c.where === w).map((c) => `<option value="${w}|${esc(c.id)}">${esc(LABELS[c.id])}</option>`).join('')}</optgroup>`).join('');
   render(); resetDemo();
   $('askBtn').addEventListener('click', stepAsk); $('workBtn').addEventListener('click', stepWork); $('verifyBtn').addEventListener('click', stepVerify); $('resetBtn').addEventListener('click', resetDemo);
   $('forgeBtn').addEventListener('click', forge); $('scanBtn').addEventListener('click', scan); $('sameBtn').addEventListener('click', same); $('rejudge').addEventListener('click', rejudge); $('calcBtn').addEventListener('click', calc);
+  $('chainBtn').addEventListener('click', runChain); $('chainForgeBtn').addEventListener('click', chainForge); $('chainScanBtn').addEventListener('click', chainScan);
+  $('spotBtn').addEventListener('click', spotCheckDemo); $('spotForgeBtn').addEventListener('click', spotForgeDemo);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
-  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
+  if (S.crystal) { render(); S.crystal.onHover((i) => { const v = [...S.verdicts, ...S.chainVerdicts, ...S.spotVerdicts][i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, W, render, rejudge, calc, stepAsk, stepWork, stepVerify, forge, scan, same, resetDemo };
+window.__build = { ready, S, W, K, render, rejudge, calc, stepAsk, stepWork, stepVerify, forge, scan, same, resetDemo, runChain, chainForge, chainScan, spotCheckDemo, spotForgeDemo, P };
 </script>
 </body>
 </html>

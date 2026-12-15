@@ -15,9 +15,11 @@ export const KERNELS = [
   ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'],
   ['LIGHT_SHA', 'vendor/light/sha256.mjs'], ['LIGHT_CODEC', 'vendor/light/codec.mjs'],
   ['M_LEARN', 'src/learn.mjs'], ['M_RECEIPT', 'src/receipt.mjs'], ['M_WIRE', 'src/wire.mjs'], ['M_NODE', 'src/node.mjs'], ['M_RUN', 'src/run.mjs'], ['CLAIMS', 'src/claims.mjs'],
+  ['M_CHAIN', 'src/chain.mjs'], ['M_CHAINRUN', 'src/chainrun.mjs'], ['CHAINCLAIMS', 'src/chainclaims.mjs'],
+  ['M_SPOT', 'src/spot.mjs'], ['M_SPOTRUN', 'src/spotrun.mjs'], ['SPOTCLAIMS', 'src/spotclaims.mjs'],
 ];
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'receipts', 'claimStack'];
+export const BAKED = ['facet', 'receipts', 'claimStack', 'chainFacet', 'chainReceipts', 'chainStack', 'spotFacet', 'spotReceipts', 'spotStack'];
 const LF = (s) => s.split('\r\n').join('\n');
 const nsOf = (spec, from) => {
   const name = spec.split('/').pop();

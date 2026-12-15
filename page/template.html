@@ -52,7 +52,7 @@ details.honest .in{overflow-x:auto}
     <h1>Two nodes that trust nothing. <em>They still agree.</em></h1>
     <p class="sub">B asks A to do some work. A sends back a receipt. B does not believe it: B runs it again, and keeps the result only if its own run gives the same bytes.</p>
     <div class="cta"><a class="btn primary" href="#glass">Watch it, then forge it →</a><a class="btn ghost" href="#result">See the receipts</a></div>
-    <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#million">Why a million</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#buyer">For buyers</a></nav>
+    <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#chain">Second edge</a><a href="#spot">Round two</a><a href="#how">How it works</a><a href="#million">Why a million</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#buyer">For buyers</a></nav>
   </div>
   <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
 </header>
@@ -63,7 +63,7 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">What it is</p>
     <h2 class="claim reveal">A result is believed only by the node that re-ran it. <b>Nobody takes anybody's word.</b></h2>
     <p class="lede reveal">Today an AI result travels with a promise: trust me, I ran it. Here it travels with a receipt: the recipe, the answer and a content address. The receiver runs the recipe itself.</p>
-    <p class="lede reveal">If its own run gives the same bytes, the receipt is true and the receiver keeps it. If not, it is thrown away. The first node's data and weights never leave that node.</p>
+    <p class="lede reveal">If its own run gives the same bytes the receipt is true and is kept; if not, it is thrown away. The first node's data never leaves it.</p>
     <p class="lede reveal"><b>In plain words:</b> it is how two strangers agree on a result with no referee, no login and no shared database.</p>
   </div>
 </section>
@@ -73,7 +73,6 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">One sealed run on made-up work. <b>Every number can be made again.</b></h2>
     <div class="stats" id="receipts">Sealing now.</div>
-    <p class="lede reveal">The work is a toy model on invented numbers. Nothing here is a real person's data.</p>
   </div>
 </section>
 
@@ -82,12 +81,12 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">The claims, written down first</p>
     <h2 class="claim reveal">The pass marks were fixed <b>before the run.</b></h2>
     <div class="stack reveal" id="claimStack">Sealing now.</div>
-    <details class="honest reveal" id="w8why"><summary>Why W8 is expected to be red, and what that means</summary><div class="in">
+    <details class="honest reveal" id="w8why"><summary>Why W8 is expected to be red, and what round two does about it</summary><div class="in">
       <p><b>W8 asks whether checking is cheaper than doing.</b> It was registered as a risk, with the bar at half, because a re-run receipt has to redo the work. The ratio is one to one.</p>
-      <p><b>This is a true limit of the idea, not a fault in the build.</b> A receipt that B can only check by re-running costs B as much as it cost A. Cheaper checks need a different kind of proof, and this build does not have one. It stays red.</p>
+      <p><b>This is a true limit of the idea, not a fault in the build.</b> A receipt that B can only check by re-running costs B as much as it cost A. Cheaper checks need a different kind of proof, and this build does not have one. It stays red, as round one. <a href="#spot">Round two</a> checks a sample of the work instead, and says what that gives up.</p>
     </div></details>
     <details class="honest reveal" id="limits"><summary>What this does not claim</summary><div class="in">
-      <p><b>The work here is re-derivable from the public ask.</b> That is why B can re-run it with A's data withheld. For work on private data a receipt can only commit to the data by hash. B could then re-run it only on data B holds. Proving a result about data B cannot see needs zero-knowledge proofs, which this does not do.</p>
+      <p><b>The work is a toy model on invented numbers, re-derivable from the public ask.</b> That is why B can re-run it with A's data withheld. For work on private data a receipt can only commit to the data by hash. B could then re-run it only on data B holds. Proving a result about data B cannot see needs zero-knowledge proofs, which this does not do.</p>
       <p><b>A receipt proves one thing.</b> This program, on this ask, gives this output. It does not show that A is honest about anything else.</p>
       <p><b>B runs its own copy of the program.</b> A receipt cannot bring code with it. The program is named by what it computes on a fixed battery, and a copy that computes anything else has another name and is refused.</p>
       <p><b>Both nodes ran on one laptop,</b> as separate processes in the sealed run and as two objects in your tab. A real network, who may ask whom, and an A that never answers are not covered.</p>
@@ -102,12 +101,12 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">Start here</p>
     <h2 class="claim reveal">Six steps in this tab. <b>Nothing to install.</b></h2>
     <ol class="steps reveal">
-      <li><b>Press "1 · B asks A for work".</b> The ask is a public recipe with a fresh label.</li>
-      <li><b>Press "2 · A does the work".</b> A keeps its rows and weights. Only an address and a receipt cross.</li>
+      <li><b>Press "1 · B asks A for work".</b> The ask is a public recipe.</li>
+      <li><b>Press "2 · A does the work".</b> A keeps its data. Only an address and a receipt cross.</li>
       <li><b>Press "3 · B re-runs it".</b> B accepts because its own run gave the same address.</li>
       <li><b>Open "Forge it".</b> Pick any of the sixteen forgeries and send it. B refuses and names the stage.</li>
-      <li><b>Press "Scan the wire".</b> Every byte that crossed is searched for A's rows and weights.</li>
-      <li><b>Press "Same bytes here?"</b> Your browser re-makes the first receipts of the sealed run and compares.</li>
+      <li><b>Press "Scan the wire".</b> Every byte that crossed is searched for A's data.</li>
+      <li><b>Press "Same bytes here?"</b> Your browser re-makes the first receipts and compares.</li>
     </ol>
   </div>
 </section>
@@ -115,7 +114,7 @@ details.honest .in{overflow-x:auto}
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust A.</span><br><span class="b">Make B re-run it.</span></h2>
-    <p class="sub2 reveal">Two nodes live in this tab, each with its own memory and data. Only the wire joins them.</p>
+    <p class="sub2 reveal">Two nodes live in this tab. Only the wire joins them.</p>
     <div class="glass reveal" style="text-align:left"><h3>The weld</h3>
       <div class="nodes">
         <div class="node"><h4>NODE A · does the work</h4><div id="nodeA">Press step 1.</div></div>
@@ -126,23 +125,70 @@ details.honest .in{overflow-x:auto}
       <div class="out" id="weldOut" aria-live="polite">Press step 1.</div>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Forge it</h3>
-      <p class="muted">B asks again and A really does the work. Then the forgery is made from the real receipt, and sent to B.</p>
+      <p class="muted">A does real work. The forgery is made from the real receipt and sent to B.</p>
       <label class="lab" for="forgery">The forgery</label>
       <select id="forgery"></select>
       <div class="row" style="margin-top:12px"><button id="forgeBtn" class="btn primary" type="button">Send the forgery to B</button></div>
       <div class="out" id="forgeOut" aria-live="polite">Pick a forgery and press the button.</div>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Did anything private cross?</h3>
-      <p class="muted">The scanner looks in every frame, raw and with the LIGHT body opened, for A's rows, A's weights in four shapes and A's private note. A leaking frame is the control: it must find all six.</p>
+      <p class="muted">The scanner searches every frame, raw and LIGHT-decoded, for A's rows, weights and note. A leaking frame is the control: it must find all six.</p>
       <div class="row"><button id="scanBtn" class="btn primary" type="button">Scan the wire</button></div>
       <div class="out" id="scanOut" aria-live="polite">Run the weld first, then press the button.</div>
     </div>
     <div class="glass reveal" style="text-align:left;margin-top:22px"><h3>Same bytes here as on the laptop?</h3>
-      <p class="muted">Your browser makes the first honest asks of the sealed run again and compares each address with the recorded one.</p>
+      <p class="muted">Your browser re-makes the first honest receipts of both edges and compares each address.</p>
       <div class="row"><button id="sameBtn" class="btn primary" type="button">Same bytes here?</button><button id="rejudge" class="btn ghost" type="button">Judge the claims again</button></div>
       <div class="out" id="sameOut" aria-live="polite">Press the button.</div>
       <p class="out" id="rejudgeOut" aria-live="polite">The claims have not been judged in this tab yet.</p>
     </div>
+  </div>
+</section>
+
+<section class="pad" id="chain">
+  <div class="wrap">
+    <p class="kline reveal">The second edge</p>
+    <h2 class="claim reveal">A to B to C. <b>C trusts neither.</b></h2>
+    <p class="lede reveal">B re-runs A, then does more work on A's result. C re-runs A itself, then B's work on it. B's word never reaches C.</p>
+    <p class="lede reveal" id="chainFacet">Sealing now.</p>
+    <div class="glass reveal" style="text-align:left"><h3>The chain</h3>
+      <div class="row"><button id="chainBtn" class="btn primary" type="button">Run the chain</button></div>
+      <div class="out" id="chainOut" aria-live="polite">Press the button.</div>
+      <label class="lab" for="chainForgery" style="margin-top:14px">Forge something on the way</label>
+      <select id="chainForgery"></select>
+      <div class="row" style="margin-top:12px"><button id="chainForgeBtn" class="btn primary" type="button">Send it to C</button><button id="chainScanBtn" class="btn ghost" type="button">Scan both wires</button></div>
+      <div class="out" id="chainForgeOut" aria-live="polite">Pick a forgery and press the button.</div>
+      <div class="out" id="chainScanOut" aria-live="polite">Run the chain first, then scan.</div>
+    </div>
+    <details class="honest reveal" id="chainClaims"><summary>The second edge's results, and its eight claims</summary><div class="in">
+      <div class="stats" id="chainReceipts">Sealing now.</div>
+      <div class="stack" id="chainStack">Sealing now.</div>
+      <p><b>C8 is red, as registered.</b> C cannot take B's word for A's half, so it re-runs both halves. Checking a chain costs the sum of the work in it, and this build does not make a long chain cheap to check.</p>
+      <p><b>How B's work depends on A's.</b> B's kernel is bound to one upstream receipt by its address. The task it trains on comes from A's result, and its receipt commits to that address. Work done on any other upstream, a forged one, or none, re-runs to other bytes.</p>
+      <p><b>What it does not cover.</b> A chain of two. An upstream must be a receipt C can re-run alone. A node serves one upstream's refinement at a time. No network, no identity, no rate limit: a hostile B can still make C spend compute. The estate's cube-law has not been re-proven on the trio.</p>
+    </div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="spot">
+  <div class="wrap">
+    <p class="kline reveal">Round two of the red claim</p>
+    <h2 class="claim reveal">Check a sample. <b>Don't re-run the lot.</b></h2>
+    <p class="lede reveal">W8 stays red: a re-run costs what the work cost. Here A commits to its whole trace, and B recomputes only 8 steps it draws at random. A spot check, not a proof.</p>
+    <p class="lede reveal" id="spotFacet">Sealing now.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Spot-check a trace</h3>
+      <div class="row"><button id="spotBtn" class="btn primary" type="button">Check a trace</button><button id="spotForgeBtn" class="btn ghost" type="button">Forge one step, 30 times</button></div>
+      <div class="out" id="spotOut" aria-live="polite">Press the button.</div>
+      <div class="out" id="spotForgeOut" aria-live="polite">Press the second button to see how often one wrong step slips through.</div>
+    </div>
+    <details class="honest reveal" id="spotClaims"><summary>Round two: the results, and its six claims</summary><div class="in">
+      <div class="stats" id="spotReceipts">Sealing now.</div>
+      <div class="stack" id="spotStack">Sealing now.</div>
+      <p><b>How it works.</b> A does the work as leaves: 64 rows of one epoch each, then the test rows. Each leaf records the model after it and its sums. The leaves are folded into a Merkle sum tree, and the root is the receipt's chain field. B draws 8 leaves from its own secret and A's root, takes the model that entered each, regenerates the rows from the public ask, and requires its own leaf to be the one the root commits to.</p>
+      <p><b>What it costs, and where it stops paying.</b> Cost is counted in ops, hashes included: one for a multiply-add or a draw, 64 for a SHA-256 compression. On work big enough to have 54 or more leaves the check costs a fraction of a re-run. On work too small, where B must check every leaf, it costs more than a re-run. S6 measures both.</p>
+      <p><b>What it does not protect against.</b> If t of L leaves are wrong, B accepts with probability at most (1 − t/L)^8. One wrong leaf in 28 gets through about 7 times in 10. Use it where a catch is priced by repetition (an audit, a stake), raise k, or fall back to the full re-run.</p>
+      <p><b>What B sees.</b> The model at the sampled checkpoints, and nothing else of A's. The weld of round one sent no weights; a spot check cannot. S5 counts exactly what crossed.</p>
+    </div></details>
   </div>
 </section>
 
@@ -167,7 +213,7 @@ details.honest .in{overflow-x:auto}
       </g>
       <g style="fill:var(--cyan)"><polygon points="270,95 282,89 282,101"/><polygon points="690,160 678,154 678,166"/></g>
     </svg>
-    <p class="lede reveal">B reads a delivery through ten gates in order. The first that fails ends it, and B writes down which. Only a delivery that passes all ten is accepted.</p>
+    <p class="lede reveal">B reads a delivery through ten gates in order. The first that fails ends it.</p>
     <details class="honest reveal" id="gates"><summary>The ten gates, in order</summary><div class="in">
     <ol>
       <li><b>wire:</b> the bytes are exactly one of the two frames.</li>
@@ -188,18 +234,20 @@ details.honest .in{overflow-x:auto}
 <section class="pad alt" id="million">
   <div class="wrap">
     <p class="kline reveal">Why this is the seed of a million</p>
-    <h2 class="claim reveal">The hard part is the first edge. <b>Two nodes done right is the pattern for all of them.</b></h2>
-    <p class="lede reveal">One giant central model needs everyone to hand over their data and trust one owner. A million sovereign nodes need only one rule: nothing joins the shared graph unless the node that takes it has proved it again.</p>
-    <p class="lede reveal">Each node is complete: its own gate, memory and data, and the right to refuse. Between nodes crosses only a receipt, folded to an address anyone can re-run.</p>
-    <p class="lede reveal">Strangers can federate with no central authority. A bad result cannot spread, because every node that takes it must re-prove it.</p>
-    <p class="lede reveal"><b>This build proves the first edge, on one laptop, on synthetic work.</b> It does not prove the million.</p>
+    <h2 class="claim reveal">The first edge is the hard part. <b>The second shows it composes.</b></h2>
+    <details class="honest reveal" id="whyMillion"><summary>Why that scales, in three paragraphs</summary><div class="in">
+      <p>One giant central model needs everyone to hand over their data and trust one owner. A million sovereign nodes need only one rule: nothing joins unless the node that takes it has proved it again.</p>
+      <p>Each node is complete: its own gate, memory and data, and the right to refuse. Between nodes crosses only a receipt, folded to an address anyone can re-run.</p>
+      <p>Strangers can federate with no central authority. A bad result cannot spread, because every node that takes it must re-prove it.</p>
+    </div></details>
+    <p class="lede reveal"><b>This build proves two edges, A to B to C, on one laptop, on synthetic work.</b> It does not prove the million.</p>
   </div>
 </section>
 
 <section class="pad" id="blueprint">
   <div class="wrap">
     <p class="kline reveal">Blueprint</p>
-    <h2 class="claim reveal">Six small kernels. <b>Each one is attacked until nothing survives.</b></h2>
+    <h2 class="claim reveal">Nine small kernels. <b>Each one is attacked until nothing survives.</b></h2>
     <details class="honest reveal" id="organs"><summary>The organs, one by one</summary><div class="in">
       <table class="mtab"><tr><th>File</th><th>What it does</th></tr>
       <tr><td><code>src/learn.mjs</code></td><td>The work: a tiny integer perceptron on synthetic rows. Integers only, so every machine gives the same bytes.</td></tr>
@@ -208,6 +256,9 @@ details.honest .in{overflow-x:auto}
       <tr><td><code>src/node.mjs</code></td><td>A node: memory as a hash-chained journal, the ten-stage gate, the right to say no.</td></tr>
       <tr><td><code>src/run.mjs</code></td><td>The sealed battery: honest asks, sixteen forgeries, every bit flipped, receipts B cannot re-run, a liar, and an oracle that rules on each verdict.</td></tr>
       <tr><td><code>src/claims.mjs</code></td><td>The eight claims, ruled from the recorded run and nothing else.</td></tr>
+      <tr><td><code>src/chain.mjs</code></td><td>The second edge: <code>refine/1</code>, bound to one upstream receipt; the audit, a verify by a node that did not ask; the ledger of audits; and the link that joins a node to a chain.</td></tr>
+      <tr><td><code>src/chainrun.mjs</code></td><td>The chain battery: honest chains, 24 forgeries against the upstream and against B's work, every bit flipped, work C cannot re-run, a liar, and an oracle.</td></tr>
+      <tr><td><code>src/chainclaims.mjs</code></td><td>The second edge's eight claims, ruled from the recorded chain run and nothing else.</td></tr>
       <tr><td><code>vendor/light</code></td><td>LIGHT, the estate's own codec, byte for byte as pinned.</td></tr></table>
       <h3>Credit</h3>
       <p><b>The cube and LIGHT are Thomas Frumkin's.</b> A node is built in the cube frame, its parts around a gate in the centre, and the receipt crosses in his LIGHT codec.</p>
@@ -222,7 +273,7 @@ details.honest .in{overflow-x:auto}
   <div class="wrap">
     <p class="kline reveal">Adoption</p>
     <h2 class="claim reveal">Use the idea today. <b>Where the recipe can be re-run, a receipt can replace a promise.</b></h2>
-    <p class="lede reveal">A supplier says its model scores 91 on a public test. Today you take the number on trust. With a receipt you run the same test on your own machine and keep the number only if it matches.</p>
+    <p class="lede reveal">A supplier says its model scores 91 on a public test. With a receipt you run the test yourself and keep the number only if it matches.</p>
     <details class="honest reveal" id="rollout"><summary>How a team would roll it out</summary><div class="in">
       <ol>
         <li><b>Pick one recipe</b> that is deterministic: a test suite, an evaluation, a build. Pin it by what it computes.</li>
