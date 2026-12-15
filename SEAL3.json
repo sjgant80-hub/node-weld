@@ -1,0 +1,10 @@
+{
+ "v": "node-weld-seal/3",
+ "note": "every file that can change a spot-check result, frozen before the sealed spot run",
+ "files": {
+  "src/spot.mjs": "6af26e260da396be9e8e659e766f2315956363631627a1fb0a71537fadabd0d8",
+  "src/spotrun.mjs": "5a27794240796e6584e5df247e07b2412f6b5a5e10bdd6ca7ff45b0264fa3524",
+  "src/spotclaims.mjs": "3155f878559fe994129c0081fe904d17fbae4a1595cc7f2e6c52c56c60781582",
+  "CLAIMS3.md": "60d47f6fa607764e3f4f7f97fd71bf50d3e4aefce6569e2d9a9a8e35ecbed34e"
+ }
+}
