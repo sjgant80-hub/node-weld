@@ -39,7 +39,8 @@ test('the genome cell tells the seed\'s good run from its bad one', async () => 
 
 // the page's own script, run here over a stand-in for the page: press the buttons and read what it writes
 async function demo(use, run) {
-  const els = {}, el = (id) => (els[id] ??= { id, innerHTML: '', value: '', disabled: false, style: {}, dataset: {}, handlers: {}, addEventListener(t, f) { this.handlers[t] = f; }, click() { return this.handlers.click(); }, set textContent(v) { this.innerHTML = String(v); }, get textContent() { return this.innerHTML; } });
+  const store = {}, el = (id) => (store[id] ??= { id, innerHTML: '', value: '', disabled: false, style: {}, dataset: {}, handlers: {}, addEventListener(t, f) { this.handlers[t] = f; }, click() { return this.handlers.click(); }, set textContent(v) { this.innerHTML = String(v); }, get textContent() { return this.innerHTML; } });
+  const els = new Proxy(store, { get: (s, id) => el(id) });
   const doc = { documentElement: { dataset: {} }, getElementById: el, addEventListener() {}, createElement: () => el('created'), querySelectorAll: () => [] };
   const g = globalThis, keep = { document: g.document, window: g.window, fetch: g.fetch };
   g.document = doc; g.window = g;
@@ -75,4 +76,13 @@ test('the page shows the claims as pending with no run, and as ruled once a run 
   const published = JSON.parse(read('data/published.json'));
   if (!published.run) { assert.match(els.receipts.innerHTML, /sealing now/); assert.match(els.facet.innerHTML, /Sealing now/); }
   else { assert.match(els.receipts.innerHTML, /receipt: the recorded run/); assert.match(els.claimStack.innerHTML, /W8/); }
+}));
+
+test('the buyer\'s calculator does the buyer\'s arithmetic and nothing else', () => demo(async ({ els }) => {
+  const set = (n, m, r, k) => { els.calcN.value = n; els.calcMin.value = m; els.calcRate.value = r; els.calcRerun.value = k; return els.calcBtn.click(); };
+  await set('400', '20', '60', '3.5'); const o = els.calcOut.innerHTML;
+  assert.match(o, /Checking by hand today: <b>8,000<\/b>/); assert.match(o, /Re-running every result: <b>1,400<\/b>/); assert.match(o, /in your favour: <b class="tick">6,600<\/b>/); assert.match(o, /less than 20\./);
+  await set('400', '20', '60', '30'); assert.match(els.calcOut.innerHTML, /Re-running costs <b class="cross">4,000<\/b> a month more/);
+  await set('0', '20', '60', '3'); assert.match(els.calcOut.innerHTML, /Difference in your favour: <b class="tick">0<\/b>/);
+  for (const bad of [['', '1', '1', '1'], ['1', '', '1', '1'], ['-1', '1', '1', '1'], ['x', '1', '1', '1'], ['1', '1', '1', '']]) { await set(...bad); assert.match(els.calcOut.innerHTML, /Fill in all four numbers/, JSON.stringify(bad)); }
 }));

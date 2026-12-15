@@ -102,6 +102,15 @@ async function same() {
   $('sameOut').innerHTML = run && run.honest ? run.honest.first.map((a, i) => `${i + 1}. recorded <code>${esc(short(a))}</code><br>   here     <code>${esc(short(mine[i]))}</code> ${a === mine[i] ? '<span class="tick">identical</span>' : '<span class="cross">DIFFERENT</span>'}`).join('<br>') : 'There is no recorded run yet.';
 }
 
+// the buyer's own arithmetic: nothing in it is ours
+function calc() {
+  const vals = ['calcN', 'calcMin', 'calcRate', 'calcRerun'].map((id) => $(id).value), nums = vals.map((v) => (String(v).trim() === '' ? NaN : Number(v)));
+  if (nums.some((x) => !Number.isFinite(x) || x < 0)) { $('calcOut').textContent = 'Fill in all four numbers, each zero or more.'; return; }
+  const [n, min, rate, rerun] = nums, today = (n * min * rate) / 60, receipts = n * rerun, saving = today - receipts, even = n > 0 ? today / n : 0;
+  const fmt = (x) => (Math.round(x * 100) / 100).toLocaleString('en-GB');
+  $('calcOut').innerHTML = `Checking by hand today: <b>${fmt(today)}</b> a month.<br>Re-running every result: <b>${fmt(receipts)}</b> a month.<br>${saving >= 0 ? `Difference in your favour: <b class="tick">${fmt(saving)}</b> a month.` : `Re-running costs <b class="cross">${fmt(-saving)}</b> a month more than checking by hand.`}<br><span class="muted">Re-running is cheaper than a person only while one re-run costs less than ${fmt(even)}.</span>`;
+}
+
 function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
   const rc = CLAIMS.receipts(S.run);
@@ -121,9 +130,9 @@ const ready = (async () => {
   $('forgery').innerHTML = M_RUN.FORGERIES.map((f) => `<option value="${esc(f.id)}">${esc(LABELS[f.id])}</option>`).join('');
   render(); resetDemo();
   $('askBtn').addEventListener('click', stepAsk); $('workBtn').addEventListener('click', stepWork); $('verifyBtn').addEventListener('click', stepVerify); $('resetBtn').addEventListener('click', resetDemo);
-  $('forgeBtn').addEventListener('click', forge); $('scanBtn').addEventListener('click', scan); $('sameBtn').addEventListener('click', same); $('rejudge').addEventListener('click', rejudge);
+  $('forgeBtn').addEventListener('click', forge); $('scanBtn').addEventListener('click', scan); $('sameBtn').addEventListener('click', same); $('rejudge').addEventListener('click', rejudge); $('calcBtn').addEventListener('click', calc);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, W, render, rejudge, stepAsk, stepWork, stepVerify, forge, scan, same, resetDemo };
+window.__build = { ready, S, W, render, rejudge, calc, stepAsk, stepWork, stepVerify, forge, scan, same, resetDemo };

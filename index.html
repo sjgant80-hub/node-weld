@@ -182,6 +182,7 @@ details.honest .in{overflow-x:auto}
 .glass label.lab{display:block;margin:12px 0 4px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .btn{max-width:100%;white-space:normal;text-align:center}
 .btn[disabled]{opacity:.38;cursor:not-allowed}
+.glass input[type=number]{width:100%;max-width:340px;background:#02070c;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;font:500 13px/1.4 var(--mono)}
 .tick{color:var(--cyan)}.cross{color:var(--red)}.warnc{color:var(--gold)}.muted{color:var(--muted)}
 .verdict{display:inline-block;font:700 13px/1 var(--mono);letter-spacing:.1em;padding:6px 10px;border-radius:6px;border:1px solid var(--line)}
 .verdict.ok{color:var(--cyan);border-color:var(--cyan)}.verdict.no{color:var(--red);border-color:var(--red)}
@@ -206,7 +207,7 @@ details.honest .in{overflow-x:auto}
     <h1>Two nodes that trust nothing. <em>They still agree.</em></h1>
     <p class="sub">B asks A to do some work. A sends back a receipt. B does not believe it: B runs it again, and keeps the result only if its own run gives the same bytes.</p>
     <div class="cta"><a class="btn primary" href="#glass">Watch it, then forge it →</a><a class="btn ghost" href="#result">See the receipts</a></div>
-    <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#million">Why a million</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a></nav>
+    <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#how">How it works</a><a href="#million">Why a million</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#buyer">For buyers</a></nav>
   </div>
   <p class="facet" id="facet" aria-live="polite">7 claims passed · 1 failed and kept · point at a face</p>
 </header>
@@ -219,11 +220,6 @@ details.honest .in{overflow-x:auto}
     <p class="lede reveal">Today an AI result travels with a promise: trust me, I ran it. Here it travels with a receipt: the recipe, the answer and a content address. The receiver runs the recipe itself.</p>
     <p class="lede reveal">If its own run gives the same bytes, the receipt is true and the receiver keeps it. If not, it is thrown away. The first node's data and weights never leave that node.</p>
     <p class="lede reveal"><b>In plain words:</b> it is how two strangers agree on a result with no referee, no login and no shared database.</p>
-    <div class="acts" style="margin-top:44px">
-      <div class="act reveal"><span class="num">ASK</span><h3>B names the work.</h3><p>A public recipe and a fresh label, so an old answer cannot be passed off as a new one.</p></div>
-      <div class="act reveal"><span class="num">RE-RUN</span><h3>A does it. B does it again.</h3><p>A ships an address and a receipt, and nothing else. B runs the recipe on its own machine.</p></div>
-      <div class="act reveal"><span class="num">KEEP</span><h3>Same bytes, or nothing.</h3><p>Only an identical re-run enters B's memory. Anything else leaves a refusal and the stage that caught it.</p></div>
-    </div>
   </div>
 </section>
 
@@ -232,7 +228,7 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">One sealed run on made-up work. <b>Every number can be made again.</b></h2>
     <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">200</span><span class="arrow">→</span><span class="now">200</span></div><div class="lab">honest receipts sent, then accepted by B&#39;s own re-run</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">320</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">forged receipts sent, then accepted</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">18365 B</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">bytes of A&#39;s rows and weights, then found on the wire</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">50%</span><span class="arrow">→</span><span class="now">100%</span></div><div class="lab">the most B&#39;s re-run should cost of A&#39;s work (the bar), then what it cost</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div></div>
-    <p class="lede reveal">The work is a toy model trained on invented numbers, so anyone can re-run it. Nothing here is a real person's data.</p>
+    <p class="lede reveal">The work is a toy model on invented numbers. Nothing here is a real person's data.</p>
   </div>
 </section>
 
@@ -261,12 +257,12 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">Start here</p>
     <h2 class="claim reveal">Six steps in this tab. <b>Nothing to install.</b></h2>
     <ol class="steps reveal">
-      <li><b>Press "1 · B asks A for work".</b> The ask is a public recipe with a fresh label. It crosses the wire.</li>
-      <li><b>Press "2 · A does the work".</b> A keeps its rows and weights. Only an address and a receipt go on the wire.</li>
-      <li><b>Press "3 · B re-runs it".</b> B accepts because its own run gave the same address, not because A said so.</li>
+      <li><b>Press "1 · B asks A for work".</b> The ask is a public recipe with a fresh label.</li>
+      <li><b>Press "2 · A does the work".</b> A keeps its rows and weights. Only an address and a receipt cross.</li>
+      <li><b>Press "3 · B re-runs it".</b> B accepts because its own run gave the same address.</li>
       <li><b>Open "Forge it".</b> Pick any of the sixteen forgeries and send it. B refuses and names the stage.</li>
-      <li><b>Press "Scan the wire".</b> Every byte that crossed is searched for A's rows and weights. None are found.</li>
-      <li><b>Press "Same bytes here?"</b> Your browser re-makes the first receipts of the sealed laptop run and compares them.</li>
+      <li><b>Press "Scan the wire".</b> Every byte that crossed is searched for A's rows and weights.</li>
+      <li><b>Press "Same bytes here?"</b> Your browser re-makes the first receipts of the sealed run and compares.</li>
     </ol>
   </div>
 </section>
@@ -274,7 +270,7 @@ details.honest .in{overflow-x:auto}
 <section class="pad proof" id="glass">
   <div class="wrap">
     <h2 class="hl reveal"><span class="a">Don't trust A.</span><br><span class="b">Make B re-run it.</span></h2>
-    <p class="sub2 reveal">Two nodes live in this tab, each with its own memory and data. The only thing between them is the wire below.</p>
+    <p class="sub2 reveal">Two nodes live in this tab, each with its own memory and data. Only the wire joins them.</p>
     <div class="glass reveal" style="text-align:left"><h3>The weld</h3>
       <div class="nodes">
         <div class="node"><h4>NODE A · does the work</h4><div id="nodeA">Press step 1.</div></div>
@@ -326,7 +322,7 @@ details.honest .in{overflow-x:auto}
       </g>
       <g style="fill:var(--cyan)"><polygon points="270,95 282,89 282,101"/><polygon points="690,160 678,154 678,166"/></g>
     </svg>
-    <p class="lede reveal">B reads a delivery through ten gates in order. The first that fails ends it, and B writes down which one. Only a delivery that passes all ten is written to B's memory as accepted.</p>
+    <p class="lede reveal">B reads a delivery through ten gates in order. The first that fails ends it, and B writes down which. Only a delivery that passes all ten is accepted.</p>
     <details class="honest reveal" id="gates"><summary>The ten gates, in order</summary><div class="in">
     <ol>
       <li><b>wire:</b> the bytes are exactly one of the two frames.</li>
@@ -349,8 +345,8 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">Why this is the seed of a million</p>
     <h2 class="claim reveal">The hard part is the first edge. <b>Two nodes done right is the pattern for all of them.</b></h2>
     <p class="lede reveal">One giant central model needs everyone to hand over their data and trust one owner. A million sovereign nodes need only one rule: nothing joins the shared graph unless the node that takes it has proved it again.</p>
-    <p class="lede reveal">Each node here is complete: its own gate, memory and data, and the right to refuse. What crosses between nodes is never weights or data. It is a receipt, folded to an address that anyone can re-run.</p>
-    <p class="lede reveal">That rule does not care how many nodes there are. Strangers can federate with no central authority, and a bad result cannot spread: every node that takes it must re-prove it.</p>
+    <p class="lede reveal">Each node is complete: its own gate, memory and data, and the right to refuse. Between nodes crosses only a receipt, folded to an address anyone can re-run.</p>
+    <p class="lede reveal">Strangers can federate with no central authority. A bad result cannot spread, because every node that takes it must re-prove it.</p>
     <p class="lede reveal"><b>This build proves the first edge, on one laptop, on synthetic work.</b> It does not prove the million.</p>
   </div>
 </section>
@@ -395,11 +391,93 @@ details.honest .in{overflow-x:auto}
     </div></details>
   </div>
 </section>
+<section class="pad" id="buyer">
+  <div class="wrap">
+    <p class="kline reveal">For the people who sign it off</p>
+    <h2 class="claim reveal">A result you can re-run is a result you need not take on trust. <b>Here is what that buys, and what it does not.</b></h2>
+    <p class="lede reveal">This is a working seed, not a boxed product. Every answer below says what is built, and what is not.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Your numbers</h3>
+      <p class="muted">Put in your own figures. Nothing here is a price or a saving we assert: it is your arithmetic, done in this tab.</p>
+      <label class="lab" for="calcN">Results you receive a month that someone must trust or check</label><input id="calcN" type="number" min="0" step="1" placeholder="for example 400" aria-label="Results received a month">
+      <label class="lab" for="calcMin">Minutes a person spends checking one today</label><input id="calcMin" type="number" min="0" step="1" placeholder="for example 20" aria-label="Minutes to check one result today">
+      <label class="lab" for="calcRate">Loaded cost of that person's hour</label><input id="calcRate" type="number" min="0" step="1" placeholder="your currency" aria-label="Cost of an hour of the checker">
+      <label class="lab" for="calcRerun">Compute cost to re-run one result (what it cost the sender)</label><input id="calcRerun" type="number" min="0" step="0.01" placeholder="same currency" aria-label="Compute cost to re-run one result">
+      <div class="row" style="margin-top:12px"><button id="calcBtn" class="btn primary" type="button">Work it out</button></div>
+      <div class="out" id="calcOut" aria-live="polite">Enter your numbers and press the button.</div>
+    </div>
+    <details class="honest reveal" id="roles"><summary>What it does for each role</summary><div class="in">
+      <table class="mtab"><tr><th>Role</th><th>What it gives, and the catch</th></tr>
+      <tr><td>CEO</td><td>Results from suppliers, partners and your own agents arrive with proof you can check, not a promise. A bad result is refused at a named gate and cannot spread. The catch: it covers work that can be re-run.</td></tr>
+      <tr><td>CFO</td><td>Fewer manual re-checks, and a wrong result is caught before it is booked. The catch: a check costs what the work cost. Use the calculator above with your own figures.</td></tr>
+      <tr><td>COO</td><td>One pattern for every hand-off: ask, receive, re-run, keep. A refusal names the stage, so a dispute is about one step. The catch: both sides must agree the recipe first.</td></tr>
+      <tr><td>CTO and CISO</td><td>No data or weights leave the sender. The receiver runs only its own pinned copy of the recipe. Every acceptance and refusal is in a hash-chained journal. The catch: no network layer, identity or rate limit is built yet.</td></tr>
+      <tr><td>The teams</td><td>A small Node program with its own memory, an ask, a re-run and a journal. The rollout under Adoption is five steps.</td></tr></table>
+    </div></details>
+    <details class="honest reveal" id="versus"><summary>Compared with what you do now</summary><div class="in">
+      <table class="mtab"><tr><th>Today</th><th>What you get</th><th>What it does not give</th></tr>
+      <tr><td>Take the supplier's number</td><td>Speed, no cost</td><td>Any way to know it is true</td></tr>
+      <tr><td>An audit report once a year</td><td>A signed opinion about the past</td><td>A check on this result, now</td></tr>
+      <tr><td>Re-run it by hand</td><td>The truth, if you can reproduce it</td><td>A record, a refusal reason, or a way to do it a thousand times</td></tr>
+      <tr><td>Zero-knowledge proofs</td><td>A check much cheaper than the work, on data you cannot see</td><td>Anything built here: they are far harder, and not done</td></tr>
+      <tr><td><b>A receipt you re-run</b></td><td>The truth, a record, a named refusal</td><td>A cheaper check: it costs what the work cost</td></tr></table>
+      <p>We give no prices for the other rows. Yours are yours, and the calculator above uses them.</p>
+    </div></details>
+    <details class="honest reveal" id="security"><summary>Security, data protection and compliance</summary><div class="in">
+      <ul>
+        <li><b>What crosses between nodes:</b> an ask and a receipt. A receipt is hashes, counts and one address. Raw rows and weights are not in it, and a receipt that carries anything else is refused.</li>
+        <li><b>What this page sends:</b> nothing. It runs in your browser, sets no cookies and loads no tracker. The demo uses made-up numbers.</li>
+        <li><b>Personal data:</b> none is used here. If you apply the pattern to personal data, the receipt holds commitments, not records, which suits data minimisation under UK GDPR. The legal basis for the work itself is yours to set.</li>
+        <li><b>Locks:</b> the address is SHA-256. There is no public-key signature to break, and the repository's standing quantum scan passes.</li>
+        <li><b>Standards:</b> this build is not certified to any standard and claims none. It produces an evidence trail. Logging against the IETF agent-audit-trail draft is a separate, sealed build.</li>
+        <li><b>Who can ask whom:</b> not built. Any node can be asked. That is the first thing to add before a real network.</li>
+      </ul>
+    </div></details>
+    <details class="honest reveal" id="own"><summary>Deployment, ownership, support and exit</summary><div class="in">
+      <p><b>Deployment.</b> Node 20 or a recent browser. No server, database or account. The nodes are yours, and the memory is a file you can read.</p>
+      <p><b>Ownership.</b> MIT licence, no licence fee. The code, the claims and the sealed run are in the open repository. You can fork it and keep running it if we stop.</p>
+      <p><b>Support, warranty and liability</b> are agreed per deployment, in that deployment's agreement. The software keeps running without us. To start, talk to us through <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>.</p>
+      <p><b>Exit.</b> There is nothing to migrate out of. A receipt is plain canonical text that any program can re-check.</p>
+    </div></details>
+    <details class="honest reveal" id="risks"><summary>Risks, answered straight</summary><div class="in">
+      <ul>
+        <li><b>Checking costs as much as doing.</b> W8 is red on this page. For work that is cheap to repeat, or valuable to check, that is fine. For a month of GPU time it is not.</li>
+        <li><b>A hostile sender can make you spend compute.</b> Most forgeries fail at cheap gates, but one that passes seven gates costs a re-run. Your cap bounds each one. A rate limit is not built.</li>
+        <li><b>Honest but out of step is refused.</b> If your copy of the recipe differs by one version, you reject a true receipt. That is the safe failure, and it needs a version agreement.</li>
+        <li><b>Only synthetic work was sealed.</b> Nothing here shows it on your workload yet.</li>
+        <li><b>One laptop, not a network.</b> The sealed run used two processes. Latency, loss and a sender that never answers are untested.</li>
+        <li><b>The wire form is not unique.</b> A rare bit flip decodes to the same receipt. The address and the accept rule are unaffected.</li>
+      </ul>
+    </div></details>
+    <details class="honest reveal" id="board"><summary>The case for the board, on one page</summary><div class="in">
+      <ol>
+        <li><b>The risk:</b> AI results from other parties arrive on trust, and one wrong result can spread through many systems.</li>
+        <li><b>The idea:</b> accept a result only after your own node re-runs it and gets the same bytes. Nobody needs to be trusted, and nobody hands over data.</li>
+        <li><b>The evidence:</b> a sealed run on made-up work. It accepted 200 of 200 honest receipts and none of 320 forgeries, caught 16 kinds of forgery at the gate written down for each, and put no private byte on the wire. Anyone can make the run again.</li>
+        <li><b>The honest cost:</b> checking costs what the work cost. Pick work where that is acceptable.</li>
+        <li><b>The ask:</b> run one real recipe between two parties, and read the refusals.</li>
+      </ol>
+    </div></details>
+    <details class="honest reveal" id="walk"><summary>The buyer walkthrough, and the gaps it found</summary><div class="in">
+      <p><b>Who walked it.</b> The builder played five buyers on the live page: a CEO, a CFO, a COO, a CISO and an engineer. Each opened the page cold, pressed every button, opened every fold and read every number. Real buyers have not seen it.</p>
+      <h3>Gaps found, and fixed</h3>
+      <ul>
+        <li><b>CFO:</b> nowhere did the page say what checking costs. Added the calculator, the cost line and the red W8.</li>
+        <li><b>CISO:</b> nothing said where data goes, or that the page sends none. Added the security block.</li>
+        <li><b>COO:</b> no word on who supplies it, who supports it, or how to leave. Added ownership, support and exit.</li>
+        <li><b>CEO:</b> no case in the board's terms. Added the one-page case.</li>
+        <li><b>Engineer:</b> no link to the code from the page. Added it to the footer and the blueprint.</li>
+        <li><b>Everyone:</b> a red claim looked like a fault. Added the plain reason beside it.</li>
+      </ul>
+      <h3>What is still open, said plainly</h3>
+      <p>No real workload, no network, no identity layer and no rate limit. Each is named under Risks.</p>
+    </div></details>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap frow">
-    <div><div class="brand">Node Weld</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin. Verifier-is-not-the-maker rule after Gary W. Floyd, ThunderStruck Service, LLC.</div></div>
+    <div><div class="brand">Node Weld</div><div class="fnote"><a href="https://github.com/sjgant80-hub/node-weld">The code, the claims and the sealed run</a> · Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin. Verifier-is-not-the-maker rule after Gary W. Floyd, ThunderStruck Service, LLC.</div></div>
     <div class="taglist"><span>›</span> AI you own. Proof you can re-run.<br><span>›</span> Verify or dissolve, shown.</div>
   </div>
 </footer>
@@ -1749,6 +1827,15 @@ async function same() {
   $('sameOut').innerHTML = run && run.honest ? run.honest.first.map((a, i) => `${i + 1}. recorded <code>${esc(short(a))}</code><br>   here     <code>${esc(short(mine[i]))}</code> ${a === mine[i] ? '<span class="tick">identical</span>' : '<span class="cross">DIFFERENT</span>'}`).join('<br>') : 'There is no recorded run yet.';
 }
 
+// the buyer's own arithmetic: nothing in it is ours
+function calc() {
+  const vals = ['calcN', 'calcMin', 'calcRate', 'calcRerun'].map((id) => $(id).value), nums = vals.map((v) => (String(v).trim() === '' ? NaN : Number(v)));
+  if (nums.some((x) => !Number.isFinite(x) || x < 0)) { $('calcOut').textContent = 'Fill in all four numbers, each zero or more.'; return; }
+  const [n, min, rate, rerun] = nums, today = (n * min * rate) / 60, receipts = n * rerun, saving = today - receipts, even = n > 0 ? today / n : 0;
+  const fmt = (x) => (Math.round(x * 100) / 100).toLocaleString('en-GB');
+  $('calcOut').innerHTML = `Checking by hand today: <b>${fmt(today)}</b> a month.<br>Re-running every result: <b>${fmt(receipts)}</b> a month.<br>${saving >= 0 ? `Difference in your favour: <b class="tick">${fmt(saving)}</b> a month.` : `Re-running costs <b class="cross">${fmt(-saving)}</b> a month more than checking by hand.`}<br><span class="muted">Re-running is cheaper than a person only while one re-run costs less than ${fmt(even)}.</span>`;
+}
+
 function render() {
   S.verdicts = CLAIMS.verdicts(S.run);
   const rc = CLAIMS.receipts(S.run);
@@ -1768,12 +1855,12 @@ const ready = (async () => {
   $('forgery').innerHTML = M_RUN.FORGERIES.map((f) => `<option value="${esc(f.id)}">${esc(LABELS[f.id])}</option>`).join('');
   render(); resetDemo();
   $('askBtn').addEventListener('click', stepAsk); $('workBtn').addEventListener('click', stepWork); $('verifyBtn').addEventListener('click', stepVerify); $('resetBtn').addEventListener('click', resetDemo);
-  $('forgeBtn').addEventListener('click', forge); $('scanBtn').addEventListener('click', scan); $('sameBtn').addEventListener('click', same); $('rejudge').addEventListener('click', rejudge);
+  $('forgeBtn').addEventListener('click', forge); $('scanBtn').addEventListener('click', scan); $('sameBtn').addEventListener('click', same); $('rejudge').addEventListener('click', rejudge); $('calcBtn').addEventListener('click', calc);
   S.crystal = CRYSTAL.mount($('crystal'), { energy: 0.9 });
   if (S.crystal) { render(); S.crystal.onHover((i) => { const v = S.verdicts[i]; if (v) $('facet').innerHTML = `<b>${v.id} ${esc(v.name)}</b> · ${v.pass === true ? 'pass' : v.pass === false ? 'FAIL, kept' : 'sealing now'} · ${esc(v.result)}`; }); HOUSE.bindScroll(S.crystal, 0.9); }
   HOUSE.reveal(document); HOUSE.light(document);
 })();
-window.__build = { ready, S, W, render, rejudge, stepAsk, stepWork, stepVerify, forge, scan, same, resetDemo };
+window.__build = { ready, S, W, render, rejudge, calc, stepAsk, stepWork, stepVerify, forge, scan, same, resetDemo };
 </script>
 </body>
 </html>
