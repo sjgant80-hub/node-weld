@@ -1,0 +1,422 @@
+{
+ "v": "node-weld-chain-run/1",
+ "seed": "node-weld/chain/1",
+ "honest": {
+  "n": 100,
+  "take": 100,
+  "audited": 100,
+  "accepted": 100,
+  "rederived": 100,
+  "aSteps": 88516,
+  "bSteps": 82078,
+  "auditSteps": 88516,
+  "verifySteps": 82078,
+  "digest": "d9ee9e0c7dfd0a79e70993fc4d1f387203ceee2692c30afcc5359d9adbf46181",
+  "first": [
+   "lt1-6530aec58c33c96596468528c0ab1d0a6fdfe0ff8cde4017db188edf395ec577",
+   "lt1-5bcb2eb9115a70d66f9f1d9ce3554745dc487e6e4aef4bc73c445e282ae8dff4",
+   "lt1-d42d95624e008061146ba7e7e68949814a8e99fdf31f40ab962cf52fd4719f4b"
+  ]
+ },
+ "forged": {
+  "classes": [
+   {
+    "id": "edit-resealed",
+    "where": "up",
+    "expect": "rerun",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "edit-stale-address",
+    "where": "up",
+    "expect": "address",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-address",
+    "where": "up",
+    "expect": "address",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-kernel",
+    "where": "up",
+    "expect": "kernel",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-inputs",
+    "where": "up",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "carries-verdict",
+    "where": "up",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "empty-body",
+    "where": "up",
+    "expect": "light",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "truncated-frame",
+    "where": "up",
+    "expect": "wire",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "unknown-kernel",
+    "where": "up",
+    "expect": "kernel",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "edit-resealed",
+    "where": "down",
+    "expect": "rerun",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-address",
+    "where": "down",
+    "expect": "address",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-kernel",
+    "where": "down",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-inputs",
+    "where": "down",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-chain",
+    "where": "down",
+    "expect": "rerun",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "stale-nonce-rewritten",
+    "where": "down",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "replay-twice",
+    "where": "down",
+    "expect": "replay",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "carries-verdict",
+    "where": "down",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "carries-rows",
+    "where": "down",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "empty-body",
+    "where": "down",
+    "expect": "light",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "truncated-frame",
+    "where": "down",
+    "expect": "wire",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "swap-upstream",
+    "where": "down",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "forged-upstream",
+    "where": "down",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "ignore-upstream",
+    "where": "down",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "splice-edge1",
+    "where": "down",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   }
+  ],
+  "total": 480,
+  "accepted": 0
+ },
+ "flips": {
+  "receipts": 2,
+  "tried": 5416,
+  "rejected": 5396,
+  "benign": 20,
+  "up": {
+   "tried": 2712,
+   "rejected": 2693,
+   "benign": 19
+  },
+  "down": {
+   "tried": 2704,
+   "rejected": 2703,
+   "benign": 1
+  }
+ },
+ "cannot": {
+  "classes": [
+   {
+    "id": "audit-no-learn",
+    "expect": "kernel",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "audit-skewed",
+    "expect": "kernel",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "audit-over-cap",
+    "expect": "cap",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "ask-unaudited",
+    "expect": "upstream",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "verify-over-cap",
+    "expect": "cap",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "verify-lost-upstream",
+    "expect": "kernel",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "unasked",
+    "expect": "bound",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   }
+  ],
+  "total": 70,
+  "accepted": 0
+ },
+ "liar": {
+  "n": 20,
+  "accepted": 0,
+  "atStage": 20,
+  "upstreamsKept": 0
+ },
+ "oracle": {
+  "cases": 6166,
+  "agree": 6166
+ },
+ "memory": {
+  "accepted": 100,
+  "missing": 0,
+  "extra": 0,
+  "audited": 100,
+  "auditedMissing": 0,
+  "auditedExtra": 0,
+  "chain": true,
+  "forgedInMemory": 0,
+  "forgedExtra": 0,
+  "upAudited": 0,
+  "downAuditedExtra": 0,
+  "forgedChain": true,
+  "edits": {
+   "tried": 40,
+   "detected": 40
+  }
+ },
+ "wire": {
+  "honest": 4,
+  "forged": 13,
+  "frames": {
+   "ask": 24,
+   "deliver": 36,
+   "other": 0
+  },
+  "bytes": 19617,
+  "hits": 0,
+  "needles": [
+   "note",
+   "rows-json",
+   "rows-text",
+   "weights-bytes",
+   "weights-hex",
+   "weights-json"
+  ],
+  "dataBytes": 43884,
+  "control": {
+   "found": [
+    "note",
+    "rows-json",
+    "rows-text",
+    "weights-bytes",
+    "weights-hex",
+    "weights-json"
+   ],
+   "foundB": [
+    "note",
+    "rows-json",
+    "rows-text",
+    "weights-bytes",
+    "weights-hex",
+    "weights-json"
+   ],
+   "refusedAt": "schema"
+  },
+  "folderControl": [
+   "note",
+   "rows-text",
+   "weights-json"
+  ],
+  "cHits": [],
+  "aFolderGone": true,
+  "bFolderGone": true,
+  "afterDelete": 4,
+  "edgeOne": 12,
+  "audited": 12,
+  "forgedAccepted": 0,
+  "verdictsMatch": 29,
+  "verdictsTotal": 29,
+  "stages": [
+   "accept",
+   "accept",
+   "accept",
+   "accept",
+   "rerun",
+   "address",
+   "bound",
+   "inputs",
+   "bound",
+   "schema",
+   "schema",
+   "light",
+   "rerun",
+   "address",
+   "kernel",
+   "schema",
+   "light"
+  ]
+ },
+ "seal": "d1abcd5b02d24262a551f1500e2c1442c22df211f7c85174f168262b6ff2b372"
+}
