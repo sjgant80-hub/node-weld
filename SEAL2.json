@@ -1,0 +1,12 @@
+{
+ "v": "node-weld-seal/2",
+ "note": "every file that can change a chain result, frozen before the sealed chain run",
+ "files": {
+  "src/chain.mjs": "41467c33e0f427ff7a40a0d5c7159eabf59241cafc830d2942e8858291e39b03",
+  "src/chainrun.mjs": "329a686f514235f283468e157e103ced4d84374bd34145984f529b753bd36027",
+  "src/chainclaims.mjs": "6f986b253bda8b4228ea3f9c671813327cddd415233d136ea2849c2405d9081d",
+  "scripts/linkproc.mjs": "af28c6901a59403e759eca78a45606135cd28a866564ca1fce4790cdee33dc76",
+  "scripts/threeproc.mjs": "d793250cb97eb73b44e966cd00603321adf019c1e5c5f65afbab7d09c4eb74e3",
+  "CLAIMS2.md": "df3a757ae6092fd5c938cca2fb9b4926e5898243f930950db38dbfe585730dcc"
+ }
+}
