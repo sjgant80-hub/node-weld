@@ -1,0 +1,271 @@
+{
+ "v": "node-weld-spot-run/1",
+ "seed": "node-weld/spot/1",
+ "honest": {
+  "n": 100,
+  "accepted": 100,
+  "sameAsLearn": 100,
+  "checkOps": 4902049,
+  "doOps": 21875381,
+  "aOps": 25520309,
+  "maxPermille": 330,
+  "minPermille": 169,
+  "revealed": 790,
+  "k": 8,
+  "digest": "122fd5d35320e39bd42f6ff58beb0bc7401a8bbea38159277d62119ad21aecde",
+  "first": [
+   "lt1-a42629a827ac672177e5dbaa0fa882bdc231e00984169c56862b7855eb9ca5c6",
+   "lt1-2a2c9fd2a251bfbaf60ab50cfaaccd22abc167a76bf195d1800163e799428c74",
+   "lt1-4cc5e326a9a4a886669df50529b7cc27a2e05317d3851c85572cbd6f7699716b"
+  ]
+ },
+ "forged": {
+  "classes": [
+   {
+    "id": "edit-resealed",
+    "expect": "spot",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "edit-stale-address",
+    "expect": "address",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "unasked-task",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "swap-relabelled",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "stale-nonce-rewritten",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "replay-twice",
+    "expect": "replay",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-address",
+    "expect": "address",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-kernel",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-model",
+    "expect": "spot",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-inputs",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-chain",
+    "expect": "spot",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "assertion-only",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "carries-verdict",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "carries-rows",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "empty-body",
+    "expect": "light",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "truncated-frame",
+    "expect": "wire",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   }
+  ],
+  "total": 320,
+  "accepted": 0
+ },
+ "tamper": {
+  "cells": [
+   {
+    "kind": "diverge",
+    "t": 4,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 61,
+    "forged": 300
+   },
+   {
+    "kind": "diverge",
+    "t": 7,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 21,
+    "forged": 300
+   },
+   {
+    "kind": "diverge",
+    "t": 14,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 0,
+    "forged": 300
+   },
+   {
+    "kind": "inflate",
+    "t": 4,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 72,
+    "forged": 300
+   },
+   {
+    "kind": "inflate",
+    "t": 7,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 19,
+    "forged": 300
+   },
+   {
+    "kind": "inflate",
+    "t": 14,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 0,
+    "forged": 300
+   },
+   {
+    "kind": "splice",
+    "t": 4,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 13,
+    "forged": 300
+   },
+   {
+    "kind": "splice",
+    "t": 7,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 3,
+    "forged": 300
+   },
+   {
+    "kind": "splice",
+    "t": 14,
+    "L": 28,
+    "k": 8,
+    "trials": 300,
+    "accepted": 0,
+    "forged": 300
+   }
+  ]
+ },
+ "oneLeaf": {
+  "trials": 600,
+  "detected": 178,
+  "L": 28,
+  "k": 8,
+  "forged": 600
+ },
+ "small": {
+  "n": 20,
+  "accepted": 20,
+  "L": 3,
+  "checkOps": 116736,
+  "doOps": 51456
+ },
+ "wire": {
+  "asks": 20,
+  "k": 8,
+  "revealed": 140,
+  "distinctMax": 8,
+  "seenRevealed": 140,
+  "missedRevealed": 0,
+  "seenUnrevealed": 0,
+  "rowHits": 0,
+  "bytes": 203502
+ },
+ "oracle": {
+  "cases": 420,
+  "agree": 420
+ },
+ "seal": "ff6b3c5a7048527c497b7052f2a3fa3a4fbaa338484e38cab958ff84e3c82c88"
+}
