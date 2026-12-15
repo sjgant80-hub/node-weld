@@ -95,6 +95,7 @@ details.honest .in{overflow-x:auto}
       <p><b>A receipt proves one thing.</b> This program, on this ask, gives this output. It does not show that A is honest about anything else.</p>
       <p><b>B runs its own copy of the program.</b> A receipt cannot bring code with it. The program is named by what it computes on a fixed battery, and a copy that computes anything else has another name and is refused.</p>
       <p><b>Both nodes ran on one laptop,</b> as separate processes in the sealed run and as two objects in your tab. A real network, who may ask whom, and an A that never answers are not covered.</p>
+      <p><b>The wire form of a receipt is not unique.</b> The run flips every bit of two receipts' LIGHT bodies, one at a time. A very few flips (the run counts them) land in the coder's closing bytes and decode to the very same receipt. B accepts those, and is right to: its rule is identical bytes after decoding. A receipt's address is unique; its wire bytes are not.</p>
       <p><b>One sealed run is one sealed run.</b> It says nothing about other kernels, other sizes or other machines.</p>
     </div></details>
   </div>
@@ -171,7 +172,8 @@ details.honest .in{overflow-x:auto}
       <g style="fill:var(--cyan)"><polygon points="270,95 282,89 282,101"/><polygon points="690,160 678,154 678,166"/></g>
     </svg>
     <p class="lede reveal">B reads a delivery through ten gates in order. The first that fails ends it, and B writes down which one. Only a delivery that passes all ten is written to B's memory as accepted.</p>
-    <ol class="steps reveal">
+    <details class="honest reveal" id="gates"><summary>The ten gates, in order</summary><div class="in">
+    <ol>
       <li><b>wire:</b> the bytes are exactly one of the two frames.</li>
       <li><b>light:</b> the body decodes as LIGHT and passes the codec's own check.</li>
       <li><b>schema:</b> exactly four fields, every number in range, nothing extra. No verdict, no rows.</li>
@@ -183,6 +185,7 @@ details.honest .in{overflow-x:auto}
       <li><b>inputs:</b> the commitment to the inputs equals the one B derived itself.</li>
       <li><b>rerun:</b> B's own run gives the same result, byte for byte.</li>
     </ol>
+    </div></details>
   </div>
 </section>
 

@@ -12,9 +12,11 @@ nodes is the hard part; this builds and attacks that one.
 
 | | |
 | --- | --- |
-| **the sealed run** | see the live page, or [data/run.json](data/run.json) once published |
+| **the sealed run** | seal `8a16d1a5fad6`, [data/run.json](data/run.json): **W1–W7 pass, W8 fails (pre-registered, kept red)** |
+| **what held** | 200/200 honest asks accepted · 0 of 320 forgeries accepted, each at its named stage · 0 of 40 cannot-re-run accepted · 5,430 of 5,432 bit flips rejected (2 left the receipt identical) · 0 private bytes on the wire across two real processes, A's folder deleted first |
+| **what did not** | W8: B's re-run costs exactly what A's work cost (165,575 kernel steps each, 100%). A re-run receipt is not cheaper to check |
 | **claims, written first** | [CLAIMS.md](CLAIMS.md) (eight; W8 is a pre-registered risk) |
-| **mutation gate** | witness v0.7, every kernel CLEAN, nothing baselined: [data/gates.json](data/gates.json) |
+| **mutation gate** | witness v0.7, 7 files CLEAN, 245/245, nothing baselined: [data/gates.json](data/gates.json) |
 
 ```
 node --test test/*.test.mjs     # the kernels, the run, two real processes, the page, the house standard

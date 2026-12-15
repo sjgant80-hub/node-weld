@@ -1,0 +1,268 @@
+{
+ "v": "node-weld-run/1",
+ "seed": "node-weld/run/1",
+ "honest": {
+  "n": 200,
+  "accepted": 200,
+  "rederived": 200,
+  "aSteps": 165575,
+  "bSteps": 165575,
+  "digest": "da32aa825c6bbe22726132c7728772152026c858fc83a8b4bc86dc223298a9a4",
+  "first": [
+   "lt1-b78c5a6382b78254858e346a7b4673f7ec6dab0520611f87ce50890692371ac4",
+   "lt1-136da7b75d6e2d0f22a89a3273451ad0c7298598cecd9610a7019c4d4b46b6c2",
+   "lt1-f26e86f7635a835fd12d99022ee631e92306790fadde8c370dcaabe45e0b8d8c"
+  ]
+ },
+ "forged": {
+  "classes": [
+   {
+    "id": "edit-resealed",
+    "expect": "rerun",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "edit-stale-address",
+    "expect": "address",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "unasked-task",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "swap-relabelled",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "stale-nonce-rewritten",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "replay-twice",
+    "expect": "replay",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-address",
+    "expect": "address",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-kernel",
+    "expect": "bound",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-model",
+    "expect": "rerun",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-inputs",
+    "expect": "inputs",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "wrong-chain",
+    "expect": "rerun",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "assertion-only",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "carries-verdict",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "carries-rows",
+    "expect": "schema",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "empty-body",
+    "expect": "light",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   },
+   {
+    "id": "truncated-frame",
+    "expect": "wire",
+    "n": 20,
+    "rejected": 20,
+    "atStage": 20,
+    "accepted": 0
+   }
+  ],
+  "total": 320,
+  "accepted": 0
+ },
+ "flips": {
+  "receipts": 2,
+  "tried": 5432,
+  "rejected": 5430,
+  "benign": 2
+ },
+ "cannot": {
+  "classes": [
+   {
+    "id": "kernel-withdrawn",
+    "expect": "kernel",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "kernel-skewed",
+    "expect": "kernel",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "over-cap",
+    "expect": "cap",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   },
+   {
+    "id": "unasked",
+    "expect": "bound",
+    "n": 10,
+    "rejected": 10,
+    "atStage": 10,
+    "accepted": 0
+   }
+  ],
+  "total": 40,
+  "accepted": 0
+ },
+ "liar": {
+  "n": 20,
+  "accepted": 0,
+  "atStage": 20
+ },
+ "oracle": {
+  "cases": 5992,
+  "agree": 5992
+ },
+ "memory": {
+  "accepted": 200,
+  "missing": 0,
+  "extra": 0,
+  "chain": true,
+  "forgedInMemory": 0,
+  "forgedExtra": 0,
+  "forgedChain": true,
+  "edits": {
+   "tried": 20,
+   "detected": 20
+  }
+ },
+ "wire": {
+  "honest": 6,
+  "forged": 6,
+  "frames": {
+   "ask": 12,
+   "deliver": 12,
+   "other": 0
+  },
+  "bytes": 7291,
+  "hits": 0,
+  "needles": [
+   "note",
+   "rows-json",
+   "rows-text",
+   "weights-bytes",
+   "weights-hex",
+   "weights-json"
+  ],
+  "dataBytes": 18365,
+  "control": {
+   "found": [
+    "note",
+    "rows-json",
+    "rows-text",
+    "weights-bytes",
+    "weights-hex",
+    "weights-json"
+   ],
+   "refusedAt": "schema"
+  },
+  "afterDelete": 6,
+  "aFolderGone": true,
+  "forgedAccepted": 0,
+  "verdictsMatch": 12,
+  "forgedLeakSeen": true,
+  "stages": [
+   "accept",
+   "accept",
+   "accept",
+   "accept",
+   "accept",
+   "accept",
+   "rerun",
+   "address",
+   "bound",
+   "schema",
+   "light",
+   "schema"
+  ]
+ },
+ "seal": "8a16d1a5fad6d16b2d5998c21ecd5a57df113431b0ae82e43b165b1d62f3395f"
+}
