@@ -204,12 +204,13 @@ details.honest .in{overflow-x:auto}
   <div class="hero-shade"></div>
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · Node Weld</p>
-    <h1>Two nodes that trust nothing. <em>They still agree.</em></h1>
-    <p class="sub">B asks A to do some work. A sends back a receipt. B does not believe it: B runs it again, and keeps the result only if its own run gives the same bytes.</p>
+    <h1>Get work done by a computer <em>you don't trust.</em></h1>
+    <p class="sub">It sends back the result with a receipt. Your side re-runs it and accepts only if every byte matches.</p>
+    <div id="frontWins" style="display:flex;flex-wrap:wrap;gap:14px 36px;margin:20px 0 6px"><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">800 → 0</b><span>forged receipts sent, then accepted</span></div><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">300 of 300</b><span>honest receipts accepted</span></div><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">0</b><span>bytes of private data found on the wire</span></div></div>
     <div class="cta"><a class="btn primary" href="#glass">Watch it, then forge it →</a><a class="btn ghost" href="#result">See the receipts</a></div>
     <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#chain">Second edge</a><a href="#spot">Round two</a><a href="#how">How it works</a><a href="#million">Why a million</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#buyer">For buyers</a></nav>
   </div>
-  <p class="facet" id="facet" aria-live="polite">20 claims passed · 2 failed and kept · point at a face</p>
+  <p class="facet" id="facet" aria-live="polite">Each lit face is a tested claim · point at one</p>
 </header>
 
 <main id="main">
@@ -228,6 +229,7 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">One sealed run on made-up work. <b>Every number can be made again.</b></h2>
     <div class="stats" id="receipts"><div class="stat reveal"><div class="n"><span class="was">200</span><span class="arrow">→</span><span class="now">200</span></div><div class="lab">honest receipts sent, then accepted by B&#39;s own re-run</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">320</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">forged receipts sent, then accepted</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">18365 B</span><span class="arrow">→</span><span class="now">0</span></div><div class="lab">bytes of A&#39;s rows and weights, then found on the wire</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div><div class="stat reveal"><div class="n"><span class="was">50%</span><span class="arrow">→</span><span class="now">100%</span></div><div class="lab">the most B&#39;s re-run should cost of A&#39;s work (the bar), then what it cost</div><a class="src" href="data/run.json">receipt: the recorded run ↗</a></div></div>
+    <p class="reveal" id="tally">Sealing now.</p>
   </div>
 </section>
 
@@ -2941,7 +2943,8 @@ function render() {
   $('spotReceipts').innerHTML = statsHtml(SPOTCLAIMS.receipts(S.spot), 'data/spot.json', 'The first sealed spot-check run.');
   $('spotStack').innerHTML = stackHtml(S.spotVerdicts);
   const all = [...S.verdicts, ...S.chainVerdicts, ...S.spotVerdicts], n = (p) => all.filter((v) => v.pass === p).length, m = (p) => S.chainVerdicts.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
+  $('facet').innerHTML = S.run ? 'Each lit face is a tested claim · point at one' : 'Sealing now · the gold faces are its claims';
+  $('tally').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept` : 'Sealing now.';
   $('spotFacet').innerHTML = S.spot ? `Sealed: ${S.spotVerdicts.filter((v) => v.pass === true).length} of ${S.spotVerdicts.length} claims passed. W8 stays red as round one.` : 'Sealing now.';
   $('chainFacet').innerHTML = S.chain ? `Sealed: ${m(true)} of ${S.chainVerdicts.length} claims passed, ${m(false)} failed and kept.` : 'Sealing now.';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (all[i] ? (all[i].pass === true ? 1 : all[i].pass === false ? 3 : 2) : 0)));
@@ -2970,6 +2973,5 @@ const ready = (async () => {
 })();
 window.__build = { ready, S, W, K, render, rejudge, calc, stepAsk, stepWork, stepVerify, forge, scan, same, resetDemo, runChain, chainForge, chainScan, spotCheckDemo, spotForgeDemo, P };
 </script>
-  <script type="module" src="kit/receipt.js"></script>
 </body>
 </html>

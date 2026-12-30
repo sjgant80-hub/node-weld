@@ -114,7 +114,7 @@ test('the page shows the second edge as pending with no chain run, and as ruled 
     assert.match(els.chainReceipts.innerHTML, /receipt: the recorded run/); assert.match(els.chainReceipts.innerHTML, /data\/chain\.json/); assert.match(els.chainStack.innerHTML, /C8/); assert.match(els.chainFacet.innerHTML, /^Sealed: \d of 8 claims passed, \d failed and kept\.$/);
     assert.equal(build.S.chainVerdicts.length, 8); assert.equal(build.S.verdicts.length, 8);
     els.rejudge.click(); assert.match(els.rejudgeOut.innerHTML, /C1 pass/); assert.match(els.rejudgeOut.innerHTML, /W1 pass/); assert.match(els.rejudgeOut.innerHTML, /C8 FAIL/);
-    const n = (p) => [...build.S.verdicts, ...build.S.chainVerdicts, ...build.S.spotVerdicts].filter((v) => v.pass === p).length; assert.ok(els.facet.innerHTML.startsWith(`${n(true)} claims passed · ${n(false)} failed and kept`));
+    const n = (p) => [...build.S.verdicts, ...build.S.chainVerdicts, ...build.S.spotVerdicts].filter((v) => v.pass === p).length; assert.ok(els.tally.innerHTML.startsWith(`${n(true)} claims passed · ${n(false)} failed and kept`));
   }
 }));
 

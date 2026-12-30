@@ -49,8 +49,9 @@ details.honest .in{overflow-x:auto}
   <div class="hero-shade"></div>
   <div class="wrap">
     <p class="eyebrow">AI Native Solutions · Node Weld</p>
-    <h1>Two nodes that trust nothing. <em>They still agree.</em></h1>
-    <p class="sub">B asks A to do some work. A sends back a receipt. B does not believe it: B runs it again, and keeps the result only if its own run gives the same bytes.</p>
+    <h1>Get work done by a computer <em>you don't trust.</em></h1>
+    <p class="sub">It sends back the result with a receipt. Your side re-runs it and accepts only if every byte matches.</p>
+    <div id="frontWins" style="display:flex;flex-wrap:wrap;gap:14px 36px;margin:20px 0 6px"><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">800 → 0</b><span>forged receipts sent, then accepted</span></div><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">300 of 300</b><span>honest receipts accepted</span></div><div style="max-width:260px"><b style="display:block;font-size:clamp(1.5rem,3.4vw,2.3rem);line-height:1.15">0</b><span>bytes of private data found on the wire</span></div></div>
     <div class="cta"><a class="btn primary" href="#glass">Watch it, then forge it →</a><a class="btn ghost" href="#result">See the receipts</a></div>
     <nav class="jump" aria-label="Sections of this page"><a href="#what">What it is</a><a href="#start">Start here</a><a href="#chain">Second edge</a><a href="#spot">Round two</a><a href="#how">How it works</a><a href="#million">Why a million</a><a href="#blueprint">Blueprint</a><a href="#adoption">Adoption</a><a href="#buyer">For buyers</a></nav>
   </div>
@@ -73,6 +74,7 @@ details.honest .in{overflow-x:auto}
     <p class="kline reveal">The result</p>
     <h2 class="claim reveal">One sealed run on made-up work. <b>Every number can be made again.</b></h2>
     <div class="stats" id="receipts">Sealing now.</div>
+    <p class="reveal" id="tally">Sealing now.</p>
   </div>
 </section>
 

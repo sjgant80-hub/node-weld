@@ -185,7 +185,8 @@ function render() {
   $('spotReceipts').innerHTML = statsHtml(SPOTCLAIMS.receipts(S.spot), 'data/spot.json', 'The first sealed spot-check run.');
   $('spotStack').innerHTML = stackHtml(S.spotVerdicts);
   const all = [...S.verdicts, ...S.chainVerdicts, ...S.spotVerdicts], n = (p) => all.filter((v) => v.pass === p).length, m = (p) => S.chainVerdicts.filter((v) => v.pass === p).length;
-  $('facet').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept · point at a face` : 'Sealing now · the gold faces are its claims';
+  $('facet').innerHTML = S.run ? 'Each lit face is a tested claim · point at one' : 'Sealing now · the gold faces are its claims';
+  $('tally').innerHTML = S.run ? `${n(true)} claims passed · ${n(false)} failed and kept` : 'Sealing now.';
   $('spotFacet').innerHTML = S.spot ? `Sealed: ${S.spotVerdicts.filter((v) => v.pass === true).length} of ${S.spotVerdicts.length} claims passed. W8 stays red as round one.` : 'Sealing now.';
   $('chainFacet').innerHTML = S.chain ? `Sealed: ${m(true)} of ${S.chainVerdicts.length} claims passed, ${m(false)} failed and kept.` : 'Sealing now.';
   if (S.crystal) S.crystal.setFaces(Array.from({ length: 32 }, (_, i) => (all[i] ? (all[i].pass === true ? 1 : all[i].pass === false ? 3 : 2) : 0)));
